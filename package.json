@@ -1,0 +1,13 @@
+{
+  "name": "birthday-surprise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive birthday surprise website (plain HTML, CSS and JavaScript).",
+  "scripts": {
+    "dev": "npx --yes serve . -l 5173",
+    "preview:build": "node scripts/make-preview.mjs",
+    "build": "node scripts/make-preview.mjs && node scripts/build.mjs",
+    "serve:dist": "npx --yes serve dist -l 5173"
+  },
+  "engines": { "node": ">=18" }
+}

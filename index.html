@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f9d5e0" />
+    <title>Happy Birthday 💖</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Dancing+Script:wght@500;700&family=Gochi+Hand&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles/main.css" />
+  </head>
+  <body class="locked">
+    <noscript><p style="padding:2rem;font-family:sans-serif">Please enable JavaScript to open your surprise 💖</p></noscript>
+
+    <!-- Intro screens -->
+    <main id="app">
+      <!-- 1. Touch the blossom -->
+      <section class="screen active" id="screen-blossom">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <div class="floaters" id="blossom-floaters"></div>
+        <button class="blossom" id="blossom-btn" aria-label="Touch the blossom">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="pg" cx="50%" cy="80%" r="80%">
+                <stop offset="0" stop-color="#f06a9c" /><stop offset=".6" stop-color="#f7a3c3" /><stop offset="1" stop-color="#fde3ec" />
+              </radialGradient>
+            </defs>
+            <g class="petals">
+              <g transform="rotate(0 50 50)"><ellipse cx="50" cy="27" rx="12" ry="24" fill="url(#pg)" /></g>
+              <g transform="rotate(72 50 50)"><ellipse cx="50" cy="27" rx="12" ry="24" fill="url(#pg)" /></g>
+              <g transform="rotate(144 50 50)"><ellipse cx="50" cy="27" rx="12" ry="24" fill="url(#pg)" /></g>
+              <g transform="rotate(216 50 50)"><ellipse cx="50" cy="27" rx="12" ry="24" fill="url(#pg)" /></g>
+              <g transform="rotate(288 50 50)"><ellipse cx="50" cy="27" rx="12" ry="24" fill="url(#pg)" /></g>
+            </g>
+            <g stroke="#d6457c" stroke-width="1.6" stroke-linecap="round">
+              <path d="M50 50 L50 22" /><path d="M50 50 L76 41" /><path d="M50 50 L66 74" /><path d="M50 50 L34 74" /><path d="M50 50 L24 41" />
+            </g>
+            <circle cx="50" cy="50" r="5" fill="#ffd86b" />
+          </svg>
+        </button>
+        <p class="touch-text" id="touch-text">Touch the blossom</p>
+      </section>
+
+      <!-- 2. Colourful flower animation -->
+      <section class="screen" id="screen-flowers">
+        <canvas id="flower-canvas"></canvas>
+        <div class="floaters" id="flower-floaters"></div>
+      </section>
+
+      <!-- 3. HEY!! -->
+      <section class="screen paper" id="screen-hey">
+        <svg class="deco deco-left" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 H70 C130 150 20 270 95 390 C140 460 70 540 0 600Z" fill="#7a1230" />
+          <path d="M0 40 H34 C84 160 4 270 56 390 C84 450 36 530 0 560Z" fill="#e8567c" />
+        </svg>
+        <svg class="deco deco-right" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M200 120 C150 200 120 260 170 360 C190 400 190 460 200 520Z" fill="#e8567c" />
+          <path d="M200 380 C150 420 110 470 120 540 C140 580 170 600 200 600Z" fill="#7a1230" />
+        </svg>
+        <div class="stack">
+          <div class="cat" id="cat-happy"></div>
+          <h1 class="big" id="hey-heading">HEY!!</h1>
+          <p class="hand" id="hey-sub">I made something for you</p>
+          <p class="ask" id="hey-question">Do you wanna see?</p>
+          <div class="btn-row">
+            <button class="btn btn-burgundy" id="btn-yes">YES</button>
+            <button class="btn btn-pink" id="btn-no">NO</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3b. HOW DARE YOU -->
+      <section class="screen paper" id="screen-no">
+        <svg class="deco deco-left" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 H70 C130 150 20 270 95 390 C140 460 70 540 0 600Z" fill="#7a1230" />
+          <path d="M0 40 H34 C84 160 4 270 56 390 C84 450 36 530 0 560Z" fill="#e8567c" />
+        </svg>
+        <svg class="deco deco-right" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M200 120 C150 200 120 260 170 360 C190 400 190 460 200 520Z" fill="#e8567c" />
+          <path d="M200 380 C150 420 110 470 120 540 C140 580 170 600 200 600Z" fill="#7a1230" />
+        </svg>
+        <div class="stack">
+          <div class="cat" id="cat-angry"></div>
+          <h1 class="big angry" id="no-heading">HOW DARE YOU</h1>
+          <button class="btn btn-pink" id="btn-back">Go back</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Page transition when YES is tapped -->
+    <div id="gift-transition" aria-hidden="true"></div>
+
+    <!-- Main scrolling birthday website (built by src/components/experience.js) -->
+    <div id="experience" hidden></div>
+
+    <!-- Music player -->
+    <div class="music" id="music" hidden>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span class="music-title"></span>
+      <button id="m-play" aria-label="Play music">▶</button>
+      <button id="m-mute" aria-label="Mute">🔊</button>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
