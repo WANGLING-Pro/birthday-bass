@@ -15,7 +15,7 @@ const config = {
   //    It starts automatically when she taps YES.
   //    Leave it as it is to run without music.
   // ------------------------------------------------------------------
-  musicUrl: "PASTE_YOUR_MP3_URL_HERE",
+  musicUrl: "https://files.catbox.moe/4cnjby.mp3",
   musicTitle: "Birthday Song", // name shown on the little player
 
   // ------------------------------------------------------------------
