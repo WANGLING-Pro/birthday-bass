@@ -32,7 +32,7 @@ export function makeHeart(size) {
 export function startHeartStream(stage, source) {
   const layer = stage.querySelector(".heart-stream");
   if (!layer) return { stop() {} };
-  const MAX = 14;
+  const MAX = 12;
   const slow = reducedMotion() ? 2.4 : 1;
   let alive = 0;
   let timer = 0;
@@ -42,12 +42,12 @@ export function startHeartStream(stage, source) {
     if (alive >= MAX || document.hidden) return;
     const size = rand(9, 25);
     const h = makeHeart(size);
-    h.style.left = `calc(${source.x} + ${rand(-5, 5).toFixed(1)}px)`;
+    h.style.left = `calc(${source.x} + ${rand(-12, 12).toFixed(1)}px)`;
     h.style.top = `calc(${source.y} + ${rand(-2, 4).toFixed(1)}px)`;
     layer.appendChild(h);
     alive++;
-    const rise = Math.min(window.innerHeight * 0.5, 380) * rand(0.55, 1);
-    const sway = rand(-34, 34);
+    const rise = Math.min(window.innerHeight * 0.6, 460) * rand(0.45, 1);
+    const sway = rand(-110, 110) * (Math.random() < 0.5 ? 0.45 : 1); // fans out left and right
     const rot = rand(-24, 24);
     let done = false;
     const anim = h.animate(
@@ -90,10 +90,85 @@ export function startHeartStream(stage, source) {
   const io = new IntersectionObserver((entries) => setActive(entries[entries.length - 1].isIntersecting), { threshold: 0.01 });
   io.observe(stage);
 
+  const ambient = startAmbientHearts(stage.closest("#experience") || document.body);
+
   return {
     stop() {
       io.disconnect();
       setActive(false);
+      ambient.stop();
+    },
+  };
+}
+
+/**
+ * Soft pink/purple hearts drifting up all over the background (left, centre and right),
+ * on a fixed layer behind the page content. Same hearts as the flower stream, so the theme
+ * stays one. Capped, transform/opacity only, paused while the tab is hidden.
+ */
+function startAmbientHearts(host) {
+  const layer = document.createElement("div");
+  layer.setAttribute("aria-hidden", "true");
+  layer.style.cssText = "position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden";
+  host.insertBefore(layer, host.firstChild); // first child = painted behind the sections
+  const phone = window.innerWidth < 700;
+  const MAX = phone ? 9 : 16;
+  const slow = reducedMotion() ? 2.4 : 1;
+  let alive = 0;
+  let zone = (Math.random() * 3) | 0;
+  let timer = 0;
+  let stopped = false;
+
+  const spawn = () => {
+    if (alive >= MAX || document.hidden || host.hidden) return;
+    const w = window.innerWidth, vh = window.innerHeight;
+    zone = (zone + 1 + ((Math.random() * 2) | 0)) % 3; // rotate left / centre / right, never the same twice running
+    const x = (zone + rand(0.05, 0.95)) / 3 * w;
+    const y = vh * rand(0.5, 1.02);
+    const h = makeHeart(rand(8, phone ? 20 : 24));
+    h.style.left = x.toFixed(1) + "px";
+    h.style.top = y.toFixed(1) + "px";
+    layer.appendChild(h);
+    alive++;
+    const rise = rand(0.22, 0.55) * vh;
+    const sway = rand(-38, 38);
+    const rot = rand(-26, 26);
+    const peak = rand(0.35, 0.7);
+    let done = false;
+    const end = () => {
+      if (done) return;
+      done = true;
+      h.remove();
+      alive--;
+    };
+    const anim = h.animate(
+      [
+        { transform: "translate(0,0) scale(.4) rotate(0deg)", opacity: 0 },
+        { transform: `translate(${sway * 0.2}px,${-rise * 0.15}px) scale(.85) rotate(${rot * 0.3}deg)`, opacity: peak, offset: 0.18 },
+        { transform: `translate(${-sway * 0.6}px,${-rise * 0.6}px) scale(1) rotate(${-rot * 0.5}deg)`, opacity: peak * 0.8, offset: 0.62 },
+        { transform: `translate(${sway}px,${-rise}px) scale(.9) rotate(${rot}deg)`, opacity: 0 },
+      ],
+      { duration: rand(6500, 11500), easing: "cubic-bezier(.35,.1,.55,1)", fill: "forwards" }
+    );
+    anim.onfinish = end;
+    anim.oncancel = end;
+  };
+
+  const loop = () => {
+    if (stopped) return;
+    timer = setTimeout(() => {
+      spawn();
+      loop();
+    }, rand(380, 760) * slow);
+  };
+  for (let i = 0; i < 4; i++) setTimeout(spawn, i * 250); // a few right away so it never starts empty
+  loop();
+
+  return {
+    stop() {
+      stopped = true;
+      clearTimeout(timer);
+      layer.remove();
     },
   };
 }
