@@ -15,7 +15,7 @@ const config = {
   //    It starts automatically when she taps YES.
   //    Leave it as it is to run without music.
   // ------------------------------------------------------------------
-  musicUrl: "https://files.catbox.moe/4cnjby.mp3",
+  musicUrl: "PASTE_YOUR_MP3_URL_HERE",
   musicTitle: "Birthday Song", // name shown on the little player
 
   // ------------------------------------------------------------------
@@ -43,7 +43,6 @@ const config = {
   },
 
   pov: "POV: It's Her Birthday 💖🥳",
-  povHint: "scroll down",
   treeCaption: "making sure she feels special",
 
   message: {
@@ -55,6 +54,14 @@ const config = {
       "I hope this year brings you everything you wish for, and I hope I get to be there for every bit of it.",
     ],
     signature: "Always yours 💌",
+  },
+
+  // The 3D lily bouquet (between the message and the photos)
+  bouquet: {
+    title: "A bouquet, just for you 💐",
+    subtitle: "pink and blue lilies, picked out for your day",
+    hint: "drag to turn the flowers · tap to call the butterflies",
+    loading: "arranging your flowers…",
   },
 
   gallery: {
