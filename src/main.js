@@ -38,6 +38,7 @@ floaters($("#flower-floaters"), { kind: "petal", count: 16, size: [10, 20], pale
 // ---------- music ----------
 const music = new Music(config.musicUrl, config.musicTitle);
 bindPlayer(music, $("#music"));
+music.retryOnNextTap($("#music")); // only acts after YES, if the browser blocked playback
 
 // ---------- 1. blossom ----------
 let busy = false;
