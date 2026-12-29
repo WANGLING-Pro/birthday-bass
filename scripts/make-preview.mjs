@@ -11,6 +11,8 @@ const modules = [
   ["flowerGarden", "src/components/flowerGarden.js"],
   ["tree", "src/components/tree.js"],
   ["music", "src/components/music.js"],
+  ["hearts", "src/components/hearts.js"],
+  ["bouquet", "src/components/bouquet.js"],
   ["experience", "src/components/experience.js"],
   ["config", "src/config/config.js"],
 ];
