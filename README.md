@@ -68,6 +68,15 @@ photos: ["https://example.com/a.jpg", "https://example.com/b.jpg", "https://exam
 
 **Using `preview.html` instead?** Open it in a text editor, press Ctrl+F, search for `const config = {`, and edit the same lines there. After you edit `config.js` in the project, you can refresh `preview.html` with `npm run preview:build` (needs Node.js).
 
+## What's new in this version
+
+- **Music** starts the moment she taps **YES** (never on the blossom, flower garden or HEY!! screens). If a browser blocks it, the player pulses and shows "Tap ▶ for music"; the next tap anywhere also starts it.
+- **No scroll hint** – she discovers the page by scrolling.
+- **One particle theme:** pink/purple hearts float up from behind the heart on the tall flower in the bottom garden. The old stars/dots/falling tree hearts are gone from the main site; cake and wish confetti are hearts too.
+- **Touch/mouse hearts:** a small heart appears at each touch (phones) or follows the mouse (desktop). They never block scrolling or buttons and are switched off for "reduce motion".
+- **3D lily bouquet** (between the message and the photos) built into `src/components/bouquet.js`. Drag to turn, tap to call the butterflies, use the + / − buttons (or Ctrl/Cmd + wheel) to zoom. It only builds and renders while near the screen, frees its memory afterwards, and shows an illustrated bouquet if WebGL is unavailable.
+- Edit its title/subtitle/hint in `src/config/config.js` (`bouquet` block).
+
 ## 5. Upload to GitHub
 
 **Easiest (no commands):**
@@ -119,7 +128,7 @@ _headers                   caching rules for Cloudflare Pages
 src/
   config/config.js         ← ALL your personal content (name, text, music URL, photo URLs)
   main.js                  screen flow (blossom → flowers → HEY/NO → main site)
-  components/              flowerGarden, tree, experience, music, cats, dom helpers
+  components/              flowerGarden, tree, experience, music, hearts, bouquet (3D lilies), cats, dom helpers
   styles/main.css          all styling
 assets/favicon.svg
 scripts/

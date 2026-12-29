@@ -72,6 +72,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   100% { transform: translate3d(var(--dx), -115vh, 0) scale(1.1); opacity: 0; }
 }
 .confetti { position: fixed; z-index: 300; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; }
+.confetti.heart-shape { width: 14px; height: 14px; border-radius: 0; background: linear-gradient(135deg, #ff7ab8, #a77bff) !important; -webkit-mask: var(--heart) center / contain no-repeat; mask: var(--heart) center / contain no-repeat; }
 .confetti.petal-shape { width: 12px; height: 15px; border-radius: 150% 0 150% 0; }
 
 /* ===== Buttons ===== */
@@ -179,7 +180,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 }
 .sec { position: relative; padding: 80px 20px; text-align: center; overflow: hidden; }
 .sec > *:not(.floaters) { position: relative; z-index: 1; }
-.sec > .scroll-hint, .sec > .garden-wrap { position: absolute; }
+.sec > .garden-wrap { position: absolute; z-index: 0; }
 .script-title { font-family: var(--f-script); font-weight: 400; font-size: clamp(2.5rem, 11vw, 4.2rem); margin: 0 0 .5rem; color: #ffd3e1; text-shadow: 0 0 26px rgba(255, 105, 160, .45); line-height: 1.15; }
 .subtitle { font-family: var(--f-script2); font-size: clamp(1.25rem, 5vw, 1.6rem); color: #f7b7cc; margin: 0 0 2rem; }
 
@@ -197,11 +198,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 .pov-title .l { display: inline-block; opacity: 0; transform: translateY(26px) scale(.6) rotate(-8deg); }
 .entered .pov-title .l { animation: pop .8s cubic-bezier(.3, 1.5, .5, 1) forwards; animation-delay: calc(.35s + var(--i) * 70ms); }
 @keyframes pop { to { opacity: 1; transform: none; } }
-.scroll-hint { position: absolute; bottom: 84px; left: 0; right: 0; margin: 0; z-index: 1; font-family: var(--f-script2); font-size: 1.35rem; color: #f7b7cc; opacity: 0; display: flex; flex-direction: column; align-items: center; }
-.entered .scroll-hint { animation: fadein 1s 3s forwards; }
-.scroll-hint span { font-size: 2rem; line-height: .6; animation: nudge 1.6s ease-in-out infinite; }
 @keyframes fadein { to { opacity: 1; } }
-@keyframes nudge { 50% { transform: translateY(8px); } }
 
 /* Tree */
 .tree-sec { min-height: 100vh; min-height: 100svh; padding: 20px 0 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -273,7 +270,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 @keyframes wiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-1.6deg); } 90% { transform: rotate(1.6deg); } 95% { transform: rotate(-1deg); } }
 
 /* Final */
-.final { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 220px; }
+.final { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 250px; }
 .final-inner { max-width: 640px; margin: 0 auto; }
 .final-sub { font-family: var(--f-script); font-size: clamp(2.4rem, 10vw, 3.6rem); margin: 0; color: #ff9fbd; }
 .final-msg { font-family: var(--f-serif); font-weight: 500; font-style: italic; font-size: clamp(1.7rem, 7.5vw, 2.8rem); line-height: 1.35; margin: .4rem 0 2.2rem; color: #fff0f5; text-shadow: 0 0 30px rgba(255, 105, 160, .5); }
@@ -314,6 +311,58 @@ img, svg, canvas { display: block; max-width: 100%; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .pov-title .l, .reveal, .serif-text .word { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
+
+
+/* ===== Hearts: the one particle theme (purple / pink) ===== */
+:root { --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2 0 3.5 1 5.3 3 1.8-2 3.3-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E"); }
+.hrt {
+  position: absolute; left: 0; top: 0; width: var(--s, 14px); height: var(--s, 14px);
+  margin: calc(var(--s, 14px) / -2) 0 0 calc(var(--s, 14px) / -2);
+  -webkit-mask: var(--heart) center / contain no-repeat; mask: var(--heart) center / contain no-repeat;
+  opacity: 0; will-change: transform, opacity; pointer-events: none;
+}
+.pointer-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 140; overflow: hidden; }
+.garden-stage { position: relative; width: min(100%, 620px); }
+.garden { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+.heart-stream { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.heart-attached { transform-box: fill-box; transform-origin: center; animation: heartbeat 2.4s ease-in-out infinite; }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 24% { transform: scale(1); } }
+.music.needs-tap #m-play { animation: tapPulse 1.4s ease-in-out infinite; }
+@keyframes tapPulse { 50% { box-shadow: 0 0 0 7px rgba(255, 140, 190, .28); background: rgba(255, 160, 195, .25); } }
+
+/* ===== 3D bouquet ===== */
+.bouquet-sec { padding-bottom: 60px; }
+.bouquet-stage {
+  position: relative; margin: 6px auto 0; width: calc(100% + 40px); margin-inline: -20px;
+  height: clamp(430px, 112vw, 720px); user-select: none; -webkit-user-select: none; overflow: hidden;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent); mask: linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
+}
+.bouquet-glow { position: absolute; inset: 10% 8%; z-index: 0; background: radial-gradient(ellipse at 50% 50%, rgba(255, 70, 150, .22), rgba(80, 90, 255, .12) 45%, transparent 72%); pointer-events: none; }
+.bouquet-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity 1.2s ease; }
+.bouquet-canvas:active { cursor: grabbing; }
+.bouquet-stage.is-ready .bouquet-canvas { opacity: 1; }
+.bouquet-loading { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; font-family: var(--f-script2); font-size: 1.3rem; color: #f7b7cc; pointer-events: none; transition: opacity .8s; }
+.bouquet-stage.is-ready .bouquet-loading, .bouquet-stage.no-webgl .bouquet-loading { opacity: 0; visibility: hidden; }
+.bouquet-loading span { animation: tapPulse2 1.6s ease-in-out infinite; }
+@keyframes tapPulse2 { 50% { opacity: .45; } }
+.bouquet-fallback { display: none; position: absolute; inset: 0; z-index: 1; place-items: center; padding: 20px; }
+.bouquet-fallback svg { width: min(100%, 460px); height: auto; filter: drop-shadow(0 0 24px rgba(255, 90, 170, .35)); }
+.bouquet-stage.no-webgl .bouquet-fallback { display: grid; }
+.bouquet-stage.no-webgl .bouquet-canvas, .bouquet-stage.no-webgl .bouquet-ctrl { display: none; }
+.fb-bfly { transform-box: fill-box; }
+.fb-b1 { transform: translate(60px, 40px); animation: fbFly1 7s ease-in-out infinite; }
+.fb-b2 { transform: translate(330px, 70px); animation: fbFly2 8s ease-in-out infinite; }
+@keyframes fbFly1 { 50% { transform: translate(120px, 14px) rotate(12deg) scale(.85); } }
+@keyframes fbFly2 { 50% { transform: translate(270px, 26px) rotate(-12deg) scale(1.1); } }
+.bouquet-ctrl { position: absolute; left: 24px; bottom: 28px; z-index: 3; display: flex; gap: 8px; }
+.bouquet-ctrl button { width: 40px; height: 40px; border-radius: 50%; font-size: 1.3rem; line-height: 1; color: #ffd3e1; background: rgba(40, 10, 30, .55); border: 1px solid rgba(255, 160, 195, .3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.bouquet-ctrl button:active { transform: scale(.92); }
+.bouquet-hint { margin: 10px 0 0; font-family: var(--f-script2); font-size: 1.2rem; color: #f7b7cc; }
+@media (min-width: 760px) {
+  .bouquet-stage { width: min(100%, 940px); margin-inline: auto; height: min(76vh, 720px); min-height: 480px; }
+  .bouquet-ctrl { left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .heart-attached, .fb-bfly, .bouquet-loading span, .music.needs-tap #m-play { animation: none !important; } }
 
 </style>
   </head>
@@ -447,10 +496,11 @@ function floaters(
 
 /** Burst of confetti / petals from a screen point. */
 function confetti(x, y, { count = 40, shape = "confetti", colors } = {}) {
-  const cols = colors || ["#ff5f8f", "#ffd23f", "#ff9a3c", "#b05cff", "#ffffff", "#f9c5d4", "#e63957"];
+  const heart = shape === "heart";
+  const cols = colors || (heart ? ["#ff7ab8", "#b57cff", "#ff9ccd", "#9d6bff", "#f562a8", "#d9a6ff"] : ["#ff5f8f", "#ffd23f", "#ff9a3c", "#b05cff", "#ffffff", "#f9c5d4", "#e63957"]);
   for (let i = 0; i < count; i++) {
     const el = document.createElement("i");
-    el.className = shape === "petal" ? "confetti petal-shape" : "confetti";
+    el.className = heart ? "confetti heart-shape" : shape === "petal" ? "confetti petal-shape" : "confetti";
     el.style.left = x + "px";
     el.style.top = y + "px";
     el.style.background = cols[i % cols.length];
@@ -846,7 +896,6 @@ function createTree(canvas) {
   let branches = [], hearts = [], tips = [], sprites = [];
   let groundY = 0, cx = 0, crownCy = 0, s = 1;
   let started = false, visible = false, raf = 0, t0 = 0, lastNow = 0, elapsed = 0;
-  let falling = [];
 
   const inHeart = (px, py) => {
     const x = (px - cx) / s;
@@ -1004,26 +1053,6 @@ function createTree(canvas) {
       ctx.restore();
     }
 
-    // once full, a few hearts drift down from the crown
-    if (t > 8500 && Math.random() < 0.06 && falling.length < 14) {
-      const src = hearts[Math.floor(rand(0, hearts.length))];
-      falling.push({ x: src.x, y: src.y, vy: rand(0.35, 0.8), vx: rand(-0.25, 0.25), color: src.color, size: src.size, rot: src.rot, life: 0 });
-    }
-    falling = falling.filter((f) => f.y < groundY && f.life < 5200);
-    for (const f of falling) {
-      f.life += dt;
-      f.y += f.vy * (dt / 16);
-      f.x += f.vx * (dt / 16) + Math.sin(f.life / 400) * 0.3;
-      ctx.save();
-      ctx.globalAlpha = clamp(1 - f.life / 5200 + 0.2);
-      ctx.translate(f.x, f.y);
-      ctx.rotate(f.rot + f.life / 700);
-      const sc = (f.size * 0.8) / 38;
-      ctx.scale(sc, sc);
-      ctx.drawImage(sprites[f.color], -22, -22, 44, 44);
-      ctx.restore();
-    }
-
     raf = requestAnimationFrame(frame);
   }
 
@@ -1062,9 +1091,12 @@ return { createTree };
 
 const __m_music = (function () {
 // Background music from a URL (config.musicUrl).
-// One <audio> element lives for the whole visit, so the song keeps playing while
-// scrolling and never restarts between sections.
-// No URL, or a broken URL: the player says so and the website keeps working silently.
+// - Nothing is ever played until play() is called, and main.js only calls it from the YES tap.
+// - One <audio> element lives for the whole visit, so the song keeps playing while
+//   scrolling and never restarts between sections.
+// - If the browser blocks playback, the player shows a pulsing play button and the
+//   next tap anywhere on the page starts the music.
+// - No URL, or a broken URL: the player says so and the website keeps working silently.
 
 const isRealUrl = (u) =>
   typeof u === "string" && u.trim() !== "" && !/^(PASTE|YOUR|PHOTO_URL)|_HERE$/i.test(u.trim());
@@ -1074,7 +1106,10 @@ class Music {
     this.title = title;
     this.url = isRealUrl(url) ? url.trim() : "";
     this.status = this.url ? "ready" : "none"; // none | ready | error
-    this.playing = false;
+    this.playing = false; // audio is really playing
+    this.pending = false; // play() was requested and is starting
+    this.blocked = false; // the browser refused to start playback (needs another tap)
+    this.userPaused = false; // the listener pressed pause on purpose
     this.muted = false;
     this.listeners = [];
     this.audio = null;
@@ -1082,15 +1117,16 @@ class Music {
     if (this.url) {
       const a = new Audio();
       a.loop = true;
-      a.preload = "auto";
+      a.preload = "auto"; // downloads quietly, does NOT play
       a.addEventListener("error", () => {
         this.status = "error";
-        this.playing = false;
+        this.playing = this.pending = false;
         this.emit();
       });
       a.addEventListener("playing", () => {
         this.status = "ready";
         this.playing = true;
+        this.pending = this.blocked = false;
         this.emit();
       });
       a.addEventListener("pause", () => {
@@ -1102,6 +1138,11 @@ class Music {
     }
   }
 
+  /** What the play/pause button should show. */
+  get active() {
+    return this.playing || this.pending;
+  }
+
   onChange(fn) {
     this.listeners.push(fn);
   }
@@ -1111,33 +1152,52 @@ class Music {
 
   async play() {
     if (!this.audio) return;
+    this.userPaused = false;
     if (this.status === "error") {
-      // try once more (e.g. connection came back)
+      // try once more (e.g. the connection came back)
       this.status = "ready";
       this.audio.load();
     }
+    this.pending = true;
+    this.emit();
     try {
       await this.audio.play();
     } catch (e) {
-      // NotAllowedError = browser wants another tap; anything else = bad file
-      if (!e || e.name !== "NotAllowedError") this.status = "error";
+      this.pending = false;
       this.playing = false;
+      if (e && e.name === "NotAllowedError") this.blocked = true; // needs another tap
+      else if (!e || e.name !== "AbortError") this.status = "error";
       this.emit();
     }
   }
 
   pause() {
+    this.userPaused = true;
+    this.pending = false;
     if (this.audio) this.audio.pause();
+    this.emit();
   }
 
   toggle() {
-    return this.playing ? this.pause() : this.play();
+    return this.active ? this.pause() : this.play();
   }
 
   toggleMute() {
     this.muted = !this.muted;
     if (this.audio) this.audio.muted = this.muted;
     this.emit();
+  }
+
+  /**
+   * If the browser blocked the first start, begin playing on the next tap or click
+   * anywhere on the page (except the player's own buttons) unless she paused on purpose.
+   */
+  retryOnNextTap(ignoreEl) {
+    const handler = (e) => {
+      if (ignoreEl && ignoreEl.contains(e.target)) return;
+      if (this.blocked && !this.playing && !this.pending && !this.userPaused) this.play();
+    };
+    addEventListener("pointerdown", handler, { passive: true });
   }
 }
 
@@ -1147,12 +1207,20 @@ function bindPlayer(music, root) {
   const mute = root.querySelector("#m-mute");
   const title = root.querySelector(".music-title");
   const render = () => {
+    const on = music.active;
     root.classList.toggle("is-playing", music.playing);
+    root.classList.toggle("needs-tap", music.blocked && !on);
     root.dataset.state = music.status;
     title.textContent =
-      music.status === "none" ? "Add music link" : music.status === "error" ? "Music unavailable" : music.title;
-    play.textContent = music.playing ? "❚❚" : "▶";
-    play.setAttribute("aria-label", music.playing ? "Pause music" : "Play music");
+      music.status === "none"
+        ? "Add music link"
+        : music.status === "error"
+        ? "Music unavailable"
+        : music.blocked && !on
+        ? "Tap ▶ for music"
+        : music.title;
+    play.textContent = on ? "❚❚" : "▶";
+    play.setAttribute("aria-label", on ? "Pause music" : "Play music");
     play.disabled = music.status === "none";
     mute.textContent = music.muted ? "🔇" : "🔊";
     mute.setAttribute("aria-label", music.muted ? "Unmute" : "Mute");
@@ -1166,13 +1234,1288 @@ function bindPlayer(music, root) {
 return { isRealUrl, Music, bindPlayer };
 })();
 
+const __m_hearts = (function () {
+// The ONE decorative particle theme of the main birthday website: pink/purple hearts.
+//   1) startHeartStream()  - hearts drift up from behind the heart on the bottom flower.
+//   2) initPointerHearts() - a small heart at every touch (mobile) / trailing the mouse (desktop).
+// Everything is built with the Web Animations API (transform + opacity only), capped in number,
+// and only runs while it can be seen.
+
+const { rand, reducedMotion } = __m_dom;
+
+const PAIRS = [
+  ["#ff7ab8", "#b57cff"],
+  ["#ff9ccd", "#9d6bff"],
+  ["#f562a8", "#c08bff"],
+  ["#ffb0d6", "#d9a6ff"],
+  ["#ff6fae", "#8f6bff"],
+];
+
+/** One gradient heart element (shape comes from the CSS mask, see .hrt in main.css). */
+function makeHeart(size) {
+  const [a, b] = PAIRS[(Math.random() * PAIRS.length) | 0];
+  const el = document.createElement("i");
+  el.className = "hrt";
+  el.style.setProperty("--s", size.toFixed(1) + "px");
+  el.style.background = `linear-gradient(135deg, ${a}, ${b})`;
+  return el;
+}
+
+/**
+ * Hearts rising from behind the heart attached to the bottom flower.
+ * stage  : element that contains a .heart-stream layer (same box as the flower artwork)
+ * source : { x, y } where the heart sits, as CSS lengths/percentages inside that box
+ */
+function startHeartStream(stage, source) {
+  const layer = stage.querySelector(".heart-stream");
+  if (!layer) return { stop() {} };
+  const MAX = 14;
+  const slow = reducedMotion() ? 2.4 : 1;
+  let alive = 0;
+  let timer = 0;
+  let active = false;
+
+  const spawn = () => {
+    if (alive >= MAX || document.hidden) return;
+    const size = rand(9, 25);
+    const h = makeHeart(size);
+    h.style.left = `calc(${source.x} + ${rand(-5, 5).toFixed(1)}px)`;
+    h.style.top = `calc(${source.y} + ${rand(-2, 4).toFixed(1)}px)`;
+    layer.appendChild(h);
+    alive++;
+    const rise = Math.min(window.innerHeight * 0.5, 380) * rand(0.55, 1);
+    const sway = rand(-34, 34);
+    const rot = rand(-24, 24);
+    let done = false;
+    const anim = h.animate(
+      [
+        { transform: "translate(0,0) scale(.3) rotate(0deg)", opacity: 0 },
+        { transform: `translate(${sway * 0.15}px,${-rise * 0.12}px) scale(.8) rotate(${rot * 0.3}deg)`, opacity: 0.95, offset: 0.12 },
+        { transform: `translate(${-sway * 0.5}px,${-rise * 0.55}px) scale(1) rotate(${-rot * 0.4}deg)`, opacity: 0.85, offset: 0.55 },
+        { transform: `translate(${sway}px,${-rise}px) scale(.9) rotate(${rot}deg)`, opacity: 0 },
+      ],
+      { duration: rand(5200, 8200), easing: "cubic-bezier(.3,.1,.5,1)", fill: "forwards" }
+    );
+    const end = () => {
+      if (done) return;
+      done = true;
+      h.remove();
+      alive--;
+    };
+    anim.onfinish = end;
+    anim.oncancel = end;
+  };
+
+  const loop = () => {
+    timer = setTimeout(() => {
+      spawn();
+      if (active) loop();
+    }, rand(520, 980) * slow);
+  };
+
+  const setActive = (on) => {
+    if (on === active) return;
+    active = on;
+    clearTimeout(timer);
+    if (on) {
+      spawn();
+      setTimeout(spawn, 350);
+      loop();
+    }
+  };
+
+  const io = new IntersectionObserver((entries) => setActive(entries[entries.length - 1].isIntersecting), { threshold: 0.01 });
+  io.observe(stage);
+
+  return {
+    stop() {
+      io.disconnect();
+      setActive(false);
+    },
+  };
+}
+
+/**
+ * Touch  : one heart exactly where the finger lands (pointerdown, pointerType touch/pen).
+ * Mouse  : a light trail of small hearts while the cursor moves (pointermove, pointerType mouse).
+ * The layer ignores the pointer (pointer-events:none) and all listeners are passive, so
+ * scrolling, buttons and cards behave exactly as before. Pointer Events never fire twice for
+ * one touch, so there are no duplicate hearts.
+ */
+function initPointerHearts() {
+  if (reducedMotion()) return () => {};
+  const layer = document.createElement("div");
+  layer.className = "pointer-hearts";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+
+  const MAX = 26;
+  let alive = 0;
+
+  const pop = (x, y, size, rise, dur) => {
+    if (alive >= MAX || document.hidden) return;
+    const h = makeHeart(size);
+    h.style.left = x.toFixed(1) + "px";
+    h.style.top = y.toFixed(1) + "px";
+    layer.appendChild(h);
+    alive++;
+    const dx = rand(-14, 14);
+    let done = false;
+    const anim = h.animate(
+      [
+        { transform: "translate(0,0) scale(.4)", opacity: 0 },
+        { transform: `translate(${dx * 0.3}px,${-rise * 0.25}px) scale(1.1)`, opacity: 1, offset: 0.18 },
+        { transform: `translate(${dx}px,${-rise}px) scale(.8)`, opacity: 0 },
+      ],
+      { duration: dur, easing: "ease-out", fill: "forwards" }
+    );
+    const end = () => {
+      if (done) return;
+      done = true;
+      h.remove();
+      alive--;
+    };
+    anim.onfinish = end;
+    anim.oncancel = end;
+  };
+
+  let lastX = -999;
+  let lastY = -999;
+  let lastT = 0;
+
+  const onDown = (e) => {
+    if (e.pointerType === "mouse") return; // mouse hearts come from movement
+    pop(e.clientX, e.clientY, rand(17, 27), rand(36, 64), rand(1000, 1400));
+  };
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const now = performance.now();
+    if (now - lastT < 55) return;
+    if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 24) return;
+    lastT = now;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    pop(e.clientX, e.clientY, rand(8, 15), rand(36, 76), rand(900, 1500));
+  };
+
+  addEventListener("pointerdown", onDown, { passive: true });
+  addEventListener("pointermove", onMove, { passive: true });
+  return () => {
+    removeEventListener("pointerdown", onDown);
+    removeEventListener("pointermove", onMove);
+    layer.remove();
+  };
+}
+
+return { makeHeart, startHeartStream, initPointerHearts };
+})();
+
+const __m_bouquet = (function () {
+// Interactive 3D lily bouquet (WebGL point-cloud) - ported from the supplied "indext.html".
+//
+// Same flowers, same colours, same shaders and the same 5 autonomous butterflies. What changed
+// so that it can live inside a scrolling website:
+//   * It is a component: createBouquet(stage) -> { destroy() }. No globals, no <body> takeover.
+//   * The scene is generated in small time slices (a few ms per frame), so scrolling never freezes,
+//     and only starts when the section is about to come into view. Lower point density on phones.
+//   * It renders ONLY while on screen. Far from the screen for a while, the GPU/CPU memory is released
+//     and rebuilt on return. destroy() releases everything (also called when the page is closed).
+//   * Page scroll still works over it: touch drags rotate horizontally (touch-action: pan-y),
+//     the mouse wheel scrolls the page (Ctrl + wheel / pinch / the +/- buttons zoom).
+//   * Transparent canvas (premultiplied alpha), so the flowers sit on the site's own background.
+//   * Lost WebGL contexts are restored; no WebGL at all -> a static illustrated fallback is shown.
+
+const TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+const smooth = (a, b, x) => {
+  x = clamp((x - a) / (b - a));
+  return x * x * (3 - 2 * x);
+};
+const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const norm = (v) => {
+  const l = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / l, v[1] / l, v[2] / l];
+};
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const LIGHT = norm([-0.32, 0.58, 0.75]);
+
+// Growable Float32 vertex buffer: 11 floats per vertex (pos3, colour3, vec3, seed, flag).
+class FBuf {
+  constructor(cap) {
+    this.a = new Float32Array(cap);
+    this.n = 0;
+  }
+  push(p, c, v, s, f) {
+    let a = this.a;
+    const n = this.n;
+    if (n + 11 > a.length) {
+      const b = new Float32Array(a.length * 2);
+      b.set(a);
+      this.a = a = b;
+    }
+    a[n] = p[0]; a[n + 1] = p[1]; a[n + 2] = p[2];
+    a[n + 3] = c[0]; a[n + 4] = c[1]; a[n + 5] = c[2];
+    a[n + 6] = v[0]; a[n + 7] = v[1]; a[n + 8] = v[2];
+    a[n + 9] = s; a[n + 10] = f;
+    this.n = n + 11;
+  }
+  data() {
+    return this.a.subarray(0, this.n);
+  }
+}
+
+function frame(center, axis) {
+  const Z = norm(axis);
+  let X = cross([0, 1, 0], Z);
+  if (Math.hypot(...X) < 1e-3) X = [1, 0, 0];
+  X = norm(X);
+  const Y = cross(Z, X);
+  return {
+    pt: (p) => [
+      center[0] + X[0] * p[0] + Y[0] * p[1] + Z[0] * p[2],
+      center[1] + X[1] * p[0] + Y[1] * p[1] + Z[1] * p[2],
+      center[2] + X[2] * p[0] + Y[2] * p[1] + Z[2] * p[2],
+    ],
+    dir: (p) => [
+      X[0] * p[0] + Y[0] * p[1] + Z[0] * p[2],
+      X[1] * p[0] + Y[1] * p[1] + Z[1] * p[2],
+      X[2] * p[0] + Y[2] * p[1] + Z[2] * p[2],
+    ],
+    Z,
+  };
+}
+
+function petalSurface(o) {
+  const N = 135, R = new Float32Array(N + 1), Zt = new Float32Array(N + 1), PH = new Float32Array(N + 1);
+  let r = 0.03 * o.L, z = 0;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N;
+    const ph = o.phi0 + o.a1 * u + o.a2 * u * u * u;
+    R[i] = r; Zt[i] = z; PH[i] = ph;
+    r += (Math.sin(ph) * o.L) / N;
+    z += (Math.cos(ph) * o.L) / N;
+  }
+  const ca = Math.cos(o.az), sa = Math.sin(o.az);
+  const width = (u) => o.W * Math.pow(Math.sin(Math.PI * Math.pow(clamp(u, 0, 1), 0.74)), 0.66);
+
+  function pos(u, v) {
+    const uc = clamp(u, 0, 1), f = uc * N, i = Math.min(N - 1, f | 0), t = f - i;
+    const rr = R[i] + (R[i + 1] - R[i]) * t;
+    const zz = Zt[i] + (Zt[i + 1] - Zt[i]) * t;
+    const ph = PH[i] + (PH[i + 1] - PH[i]) * t;
+    const w = width(uc);
+    const nr = -Math.cos(ph), nz = Math.sin(ph);
+    const tw = o.tw * uc, ct = Math.cos(tw), st = Math.sin(tw);
+    const off =
+      w *
+      (-o.k * v * v +
+        o.ruf * Math.sin(uc * o.fr + o.ph + v * 1.4) * v * v * smooth(0.14, 0.58, uc) +
+        o.ruf * 0.52 * Math.sin(uc * o.fr * 2.3 + o.ph * 2 - v * 2.1) * Math.abs(v) * v * v * uc -
+        0.11 * Math.exp(-(v * v) / 0.022));
+    const sv = v * w;
+    const sideAmt = sv * ct - off * st, nAmt = sv * st + off * ct;
+    const rad = rr + nr * nAmt, zloc = zz + nz * nAmt, tang = sideAmt + o.bend * uc * uc * o.L;
+    return [ca * rad - sa * tang, sa * rad + ca * tang, zloc];
+  }
+  function inner(u) {
+    const i = Math.round(clamp(u, 0, 1) * N), ph = PH[i];
+    return [-Math.cos(ph) * ca, -Math.cos(ph) * sa, Math.sin(ph)];
+  }
+  return { pos, width, inner };
+}
+
+// Electric neon pink, ultraviolet magenta, cobalt blue & lime throat palette (unchanged).
+const C = {
+  crimson: [0.98, 0.1, 0.46],
+  pink: [0.86, 0.22, 0.78],
+  cobalt: [0.08, 0.38, 1.0],
+  cyanRim: [0.24, 0.68, 1.0],
+  pale: [0.98, 0.95, 1.0],
+  deep: [0.42, 0.01, 0.22],
+  nectar: [0.52, 0.98, 0.34],
+  backBlue: [0.22, 0.44, 0.98],
+  backGreen: [0.4, 0.86, 0.56],
+  wiltBlue: [0.18, 0.38, 0.96],
+  wiltPink: [0.92, 0.18, 0.66],
+  leafD: [0.07, 0.25, 0.12],
+  leafL: [0.24, 0.54, 0.24],
+};
+
+const N_BFLIES = 5;
+
+/**
+ * Builds the whole scene (flowers, stems, leaves, buds, pollen, butterfly template).
+ * A generator: it yields every ~1000 points so the caller can spread the work over many frames.
+ * D = point density (1 = original; lower on phones).
+ */
+function* generate(D) {
+  let _s = 20261208; // same seed as the original, so the bouquet looks the same every time
+  const rand = () => {
+    _s = (_s * 1664525 + 1013904223) >>> 0;
+    return _s / 4294967296;
+  };
+  const rnd = (a, b) => a + rand() * (b - a);
+  const cnt = (n) => Math.max(1, Math.round(n * D));
+
+  const PTS = new FBuf(1 << 20), HAIR = new FBuf(1 << 18), POLLEN = new FBuf(1 << 13);
+  const landingSpots = []; // 3D perches on petal rims & anthers for butterflies
+
+  function* addPetal(fr, o, mode, nPts, nHair, isHero) {
+    const S = petalSurface(o);
+    const spots = [];
+    for (let i = 0; i < (mode === "lily" ? 130 : mode === "wilt" ? 55 : 0); i++) {
+      spots.push([0.07 + 0.58 * Math.pow(rand(), 1.22), rnd(-0.78, 0.78), rnd(0.0045, 0.012) * o.L]);
+    }
+
+    if (isHero && mode === "lily") {
+      for (const [lu, lv] of [[0.72, 0.78], [0.82, -0.74], [0.64, 0.82]]) {
+        const lp = fr.pt(S.pos(lu, lv));
+        const ln = fr.dir(S.inner(lu));
+        landingSpots.push({ pos: lp, normal: norm([ln[0], Math.max(0.25, ln[1]), Math.max(0.35, ln[2])]), occupied: false });
+      }
+    }
+
+    for (let i = 0; i < nPts; i++) {
+      const u = Math.pow(rand(), 0.84), v = rnd(-1, 1), av = Math.abs(v);
+      const P = S.pos(u, v), e = 0.004;
+      const Pu = S.pos(u + e, v), Pv = S.pos(u, v + e);
+      let nl = norm(cross([Pu[0] - P[0], Pu[1] - P[1], Pu[2] - P[2]], [Pv[0] - P[0], Pv[1] - P[1], Pv[2] - P[2]]));
+      const ni = S.inner(u);
+      if (nl[0] * ni[0] + nl[1] * ni[1] + nl[2] * ni[2] < 0) nl = [-nl[0], -nl[1], -nl[2]];
+      let n = fr.dir(nl);
+      const W = fr.pt(P);
+      const front = n[2] > 0;
+      if (!front) n = [-n[0], -n[1], -n[2]];
+
+      let c;
+      if (mode === "leaf") {
+        c = mix3(C.leafD, C.leafL, 0.25 + 0.55 * rand() * u);
+        if (av < 0.07) c = mix3(c, C.leafL, 0.62);
+      } else if (mode === "wilt") {
+        c = mix3(C.wiltPink, C.wiltBlue, smooth(0.25, 0.86, av) * 0.85 + 0.15 * Math.sin(u * 9 + v * 3));
+        c = mix3(c, C.cobalt, smooth(0.72, 1.0, av) * 0.92);
+      } else if (front) {
+        c = mix3(C.crimson, C.pink, smooth(0.3, 0.7, av));
+        if (av < 0.12 && u > 0.2) c = mix3(c, [1.0, 0.16, 0.54], 0.38 * (1 - av / 0.12));
+        const blueEdge = Math.max(smooth(0.65, 0.93, av), smooth(0.78, 0.97, u) * 0.9);
+        c = mix3(c, C.cobalt, blueEdge);
+        const outerLip = Math.max(smooth(0.88, 1.0, av), smooth(0.92, 1.0, u));
+        c = mix3(c, C.cyanRim, outerLip * 0.52);
+        const whiteHalo = (1 - smooth(0.14, 0.44, u)) * (1 - smooth(0.15, 0.62, av));
+        c = mix3(c, C.pale, whiteHalo * 0.8);
+        const nect = (1 - smooth(0.08, 0.35, u)) * (1 - smooth(0.06, 0.25 + 0.16 * (1 - u), av));
+        c = mix3(c, C.nectar, nect * 0.95);
+      } else {
+        c = mix3(C.backBlue, C.backGreen, (1 - smooth(0.0, 0.38, av)) * 0.72);
+        c = mix3(c, C.cobalt, smooth(0.7, 1.0, av) * 0.88);
+      }
+
+      if (front || mode === "wilt") {
+        const w = S.width(u);
+        for (let s = 0; s < spots.length; s++) {
+          const sp = spots[s], du = (u - sp[0]) * o.L, dv = (v - sp[1]) * w;
+          if (du * du * 0.5 + dv * dv < sp[2] * sp[2]) {
+            c = mix3(c, C.deep, mode === "lily" ? 0.94 : 0.6);
+            break;
+          }
+        }
+      }
+
+      const diff = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      let sh = (0.44 + 0.84 * diff) * (0.6 + 0.4 * smooth(0, 0.26, u)) * (0.85 + 0.3 * rand());
+      if (rand() < 0.045) sh *= 1.52;
+      c = [Math.min(1, c[0] * sh), Math.min(1, c[1] * sh), Math.min(1, c[2] * sh)];
+      PTS.push(W, c, [0, 0, 0], rand(), 0);
+      if ((i & 1023) === 1023) yield;
+    }
+
+    for (let i = 0; i < nHair; i++) {
+      const u = 0.06 + 0.94 * Math.pow(rand(), 0.8), v = rand() < 0.5 ? -1 : 1;
+      const P = S.pos(u, v), Q = S.pos(Math.min(1.02, u + 0.03 * rnd(-1, 2)), v * 1.3);
+      let d = norm([Q[0] - P[0], Q[1] - P[1], Q[2] - P[2]]);
+      d = norm([d[0] + rnd(-0.45, 0.45), d[1] + rnd(-0.45, 0.45), d[2] + rnd(-0.45, 0.45)]);
+      const len = o.L * rnd(0.026, 0.076) * (rand() < 0.08 ? 2.1 : 1) * (mode === "leaf" ? 0.6 : 1);
+      const W = fr.pt(P), V = fr.dir(d).map((x) => x * len);
+      const base = mode === "leaf" ? [0.4, 0.68, 0.42] : [0.18, 0.48, 1.0];
+      const tip = mode === "leaf" ? [0.7, 0.88, 0.64] : [0.68, 0.86, 1.0];
+      const seed = rand();
+      HAIR.push(W, base, V, seed, 0);
+      HAIR.push(W, tip, V, seed, 1);
+      if ((i & 1023) === 1023) yield;
+    }
+  }
+
+  function petalOpts(L, az, inner, droop) {
+    return {
+      L: L * rnd(0.92, 1.07),
+      W: L * (inner ? rnd(0.22, 0.255) : rnd(0.17, 0.205)),
+      az,
+      phi0: droop ? rnd(0.08, 0.28) : rnd(0.72, 0.92),
+      a1: droop ? rnd(0.32, 0.72) : rnd(0.92, 1.28),
+      a2: droop ? rnd(0.22, 1.22) : rnd(1.22, 2.35),
+      tw: rnd(-1.05, 1.05),
+      bend: rnd(-0.18, 0.18),
+      k: rnd(0.22, 0.4),
+      ruf: rnd(0.18, 0.33),
+      fr: rnd(16, 26),
+      ph: rnd(0, TAU),
+    };
+  }
+
+  function* addLily(center, axis, L, opts = {}) {
+    const fr = frame(center, axis), base = rnd(0, TAU), droop = !!opts.wilt;
+    const n = opts.n || 16000;
+    for (let k = 0; k < 2; k++) {
+      for (let i = 0; i < 3; i++) {
+        const az = base + (i * TAU) / 3 + (k ? TAU / 6 : 0) + rnd(-0.11, 0.11);
+        yield* addPetal(
+          fr,
+          petalOpts(L, az, k === 1, droop),
+          droop ? "wilt" : "lily",
+          cnt(k ? n : (n * 0.82) | 0),
+          cnt(droop ? 420 : 780),
+          !!opts.hero && k === 1
+        );
+      }
+    }
+    if (!droop) {
+      const sb = rnd(0, TAU);
+      for (let i = 0; i < 7; i++) {
+        const pist = i === 6, a = pist ? rnd(0, TAU) : sb + (i * TAU) / 6 + rnd(-0.25, 0.25);
+        const len = L * (pist ? 0.8 : rnd(0.56, 0.7)), spread = pist ? 0.12 : rnd(0.28, 0.42);
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const at = (t) => {
+          const r = spread * len * t * t, z = len * t * (1 - 0.15 * t);
+          return [ca * r, sa * r, z];
+        };
+        for (let k = 0; k < cnt(560); k++) {
+          const t = rand(), p = at(t), j = 0.007 * L;
+          const c = pist
+            ? mix3([0.46, 0.94, 0.44], [0.16, 0.34, 0.82], smooth(0.65, 1.0, t))
+            : mix3([0.52, 0.96, 0.46], [0.96, 0.9, 0.98], t);
+          const sh = rnd(0.78, 1.16);
+          PTS.push(
+            fr.pt([p[0] + rnd(-j, j), p[1] + rnd(-j, j), p[2] + rnd(-j, j)]),
+            c.map((x) => Math.min(1, x * sh)),
+            [0, 0, 0],
+            rand(),
+            0
+          );
+        }
+        const tip = at(1), t0 = at(0.96), ax = norm([tip[0] - t0[0], tip[1] - t0[1], tip[2] - t0[2]]);
+        const side = norm(cross(ax, [ca, sa, 0.3]));
+
+        if (opts.hero && i % 2 === 0) {
+          landingSpots.push({ pos: fr.pt(tip), normal: norm([0, 0.5, 0.86]), occupied: false });
+        }
+
+        for (let k = 0; k < cnt(pist ? 200 : 460); k++) {
+          const s = rnd(-1, 1), th = rnd(0, TAU), rr = (pist ? 0.025 : 0.024) * L * Math.sqrt(1 - s * s);
+          const along = pist ? ax : side, o = cross(along, pist ? side : ax), hl = (pist ? 0.024 : 0.084) * L;
+          const p = [0, 1, 2].map(
+            (q) => tip[q] + along[q] * s * hl + (o[q] * Math.cos(th) + (pist ? side[q] : ax[q]) * Math.sin(th)) * rr
+          );
+          const c = pist ? [0.12, 0.26, 0.78] : mix3([0.94, 0.34, 0.02], [1.0, 0.58, 0.06], rand());
+          PTS.push(fr.pt(p), c, [0, 0, 0], rand(), 0);
+        }
+        yield;
+      }
+    }
+  }
+
+  function* addLeaf(origin, axis, az, L) {
+    const fr = frame(origin, axis);
+    yield* addPetal(
+      fr,
+      { L, W: L * 0.145, az, phi0: rnd(0.85, 1.25), a1: rnd(0.25, 0.65), a2: rnd(0, 0.45), tw: rnd(-0.5, 0.5), bend: rnd(-0.12, 0.12), k: 0.45, ruf: 0.06, fr: 9, ph: rnd(0, TAU) },
+      "leaf",
+      cnt(6500),
+      cnt(180),
+      false
+    );
+  }
+
+  function* addBud(center, axis, L) {
+    const fr = frame(center, axis);
+    const total = cnt(9500);
+    for (let i = 0; i < total; i++) {
+      const s = rand(), th = rnd(0, TAU), rib = Math.cos(3 * th);
+      const rad = 0.18 * L * Math.pow(Math.sin(Math.PI * Math.pow(s, 0.72)), 0.8) * (1 + 0.1 * rib);
+      const p = fr.pt([rad * Math.cos(th), rad * Math.sin(th), s * L]);
+      let n = fr.dir(norm([Math.cos(th), Math.sin(th), 0.25 - s * 0.5]));
+      if (n[2] < 0) n = n.map((x) => -x);
+      let c = mix3([0.36, 0.84, 0.52], [0.24, 0.36, 0.98], smooth(0.12, 0.72, s));
+      c = mix3(c, [0.82, 0.36, 0.96], smooth(0.42, 0.95, s) * 0.48);
+      if (rib < -0.75) c = mix3(c, [0.14, 0.28, 0.76], 0.6);
+      const sh = (0.34 + 0.8 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2])) * rnd(0.85, 1.15);
+      PTS.push(p, c.map((x) => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
+      if (i % Math.max(1, Math.round(24 / D)) === 0) {
+        const d = fr.dir(norm([Math.cos(th) + rnd(-0.4, 0.4), Math.sin(th) + rnd(-0.4, 0.4), rnd(-0.3, 0.5)])).map((x) => x * L * rnd(0.02, 0.05));
+        const seed = rand();
+        HAIR.push(p, [0.35, 0.58, 1.0], d, seed, 0);
+        HAIR.push(p, [0.78, 0.86, 1.0], d, seed, 1);
+      }
+      if ((i & 1023) === 1023) yield;
+    }
+  }
+
+  function* addStem(a, ctrl, b, rad) {
+    const total = cnt(4200);
+    for (let i = 0; i < total; i++) {
+      const t = rand(), m = 1 - t, th = rnd(0, TAU);
+      const c = [0, 1, 2].map((q) => m * m * a[q] + 2 * m * t * ctrl[q] + t * t * b[q]);
+      const n = [Math.cos(th), 0, Math.sin(th)];
+      const p = [c[0] + n[0] * rad, c[1], c[2] + n[2] * rad];
+      const sh = (0.28 + 0.75 * Math.max(0, n[0] * LIGHT[0] + Math.abs(n[2]) * LIGHT[2])) * rnd(0.8, 1.15);
+      PTS.push(p, [0.22 * sh, 0.5 * sh, 0.18 * sh], [0, 0, 0], rand(), 0);
+      if ((i & 1023) === 1023) yield;
+    }
+  }
+
+  function* buildScene() {
+    const root = [0, -3.2, -0.5];
+    const F = [
+      { c: [0.0, 0.5, 0.4], a: [0.0, 0.0, 1.0], L: 1.6 },
+      { c: [-0.75, 0.0, 0.3], a: [-0.5, 0.1, 0.8], L: 1.4 },
+      { c: [0.75, 0.0, 0.3], a: [0.5, 0.1, 0.8], L: 1.4 },
+      { c: [-0.4, -0.8, 0.2], a: [-0.2, -0.3, 0.9], L: 1.3 },
+      { c: [0.4, -0.8, 0.2], a: [0.2, -0.3, 0.9], L: 1.3 },
+    ];
+    const buds = [
+      { c: [-0.3, 1.2, 0.0], a: [-0.2, 0.8, 0.3], L: 0.85 },
+      { c: [0.3, 1.2, 0.0], a: [0.2, 0.8, 0.3], L: 0.85 },
+      { c: [0.9, 0.7, -0.1], a: [0.4, 0.7, 0.3], L: 0.8 },
+    ];
+    const wilt = { c: [0.0, -1.3, 0.1], a: [0.0, -1.0, 0.3], L: 1.2 };
+
+    for (const f of [...F, ...buds, wilt]) {
+      const ax = norm(f.a);
+      const back = [f.c[0] - ax[0] * 1.2, f.c[1] - ax[1] * 1.2 - 0.4, f.c[2] - ax[2] * 1.2];
+      yield* addStem(f.c, back, root, 0.04);
+    }
+    for (let i = 0; i < 8; i++) {
+      const ang = (i / 8) * TAU + rnd(-0.2, 0.2);
+      const L = rnd(0.9, 1.3);
+      const dist = rnd(0.5, 0.9);
+      const origin = [Math.cos(ang) * dist, Math.sin(ang) * dist - 1.2, -0.4];
+      const axis = [Math.cos(ang), Math.sin(ang), 0.5];
+      yield* addLeaf(origin, axis, rnd(0, TAU), L);
+    }
+    for (const b of buds) yield* addBud(b.c, b.a, b.L);
+    yield* addLily(wilt.c, wilt.a, wilt.L, { wilt: true, n: 10000 });
+    for (const f of F) yield* addLily(f.c, f.a, f.L, { n: 14000, hero: true });
+
+    // floating luminous stardust
+    for (let i = 0; i < 500; i++) {
+      const ang = rnd(0, TAU), rad = rnd(0.3, 2.3), y = rnd(-2.0, 2.1);
+      const p = [Math.cos(ang) * rad, y, Math.sin(ang) * rad * 0.7 + 0.3];
+      const pick = rand();
+      const c = pick < 0.45 ? [0.22, 0.58, 1.0] : pick < 0.8 ? [1.0, 0.24, 0.68] : [0.54, 1.0, 0.42];
+      POLLEN.push(p, c, [rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)], rand(), 0);
+    }
+  }
+
+  // Particle-line butterfly template (electric pink / cobalt swallowtail)
+  function buildButterflyTemplate() {
+    const forePts = [], hindPts = [], bodyPts = [];
+    for (let i = 0; i < 1650; i++) {
+      const u = Math.pow(rand(), 0.75);
+      const v = rnd(-1, 1);
+      const chord = (1.0 - 0.55 * Math.pow(u, 1.4)) * Math.sin(Math.PI * Math.pow(u, 0.55));
+      const x = 0.03 + u * 0.34;
+      const y = v * chord * 0.16 + Math.pow(u, 1.2) * 0.11;
+      const z = Math.sin(u * Math.PI) * 0.015;
+      const dist = Math.hypot(u * 0.9, v * 0.65);
+      let col = mix3([0.98, 0.14, 0.52], [0.76, 0.22, 0.92], smooth(0.25, 0.68, dist));
+      col = mix3(col, [0.1, 0.48, 1.0], smooth(0.58, 0.92, dist));
+      const vein = Math.abs(Math.sin(v * 14.0 + u * 4.0));
+      if (vein > 0.94 && u > 0.2) col = mix3(col, [0.05, 0.06, 0.16], 0.75);
+      if (dist > 0.84 && Math.sin(v * 26.0) > 0.78) col = [0.85, 0.96, 1.0];
+      forePts.push({ x, y, z, col, size: rnd(1.5, 2.7) });
+    }
+    for (let i = 0; i < 1150; i++) {
+      const u = Math.pow(rand(), 0.78);
+      const v = rnd(-1, 1);
+      const chord = Math.sin(Math.PI * Math.pow(u, 0.62)) * 0.85;
+      const x = 0.025 + u * 0.25;
+      const y = -0.06 + v * chord * 0.14 - u * 0.08;
+      const tail = u > 0.65 && v < -0.55 ? (u - 0.65) * 0.32 : 0;
+      const yFinal = y - tail;
+      const z = -0.005;
+      const dist = Math.hypot(u * 0.95, v * 0.75);
+      let col = mix3([0.52, 0.98, 0.38], [0.96, 0.16, 0.58], smooth(0.12, 0.45, dist));
+      col = mix3(col, [0.12, 0.46, 1.0], smooth(0.52, 0.88, dist));
+      if (tail > 0.02) col = [0.22, 0.68, 1.0];
+      hindPts.push({ x, y: yFinal, z, col, size: rnd(1.4, 2.5) });
+    }
+    for (let i = 0; i < 260; i++) {
+      const t = rnd(-1, 1);
+      const rad = 0.022 * Math.sqrt(Math.max(0, 1 - t * t * 0.85));
+      const th = rnd(0, TAU);
+      bodyPts.push({
+        x: Math.cos(th) * rad,
+        y: t * 0.15,
+        z: Math.sin(th) * rad,
+        col: Math.abs(t) < 0.35 ? [0.98, 0.56, 0.1] : [0.24, 0.56, 1.0],
+        size: 2.0,
+      });
+    }
+    for (const side of [-1, 1]) {
+      for (let k = 0; k < 28; k++) {
+        const t = k / 27;
+        bodyPts.push({
+          x: side * (0.01 + t * t * 0.065),
+          y: 0.14 + t * 0.13,
+          z: 0.015 + t * 0.055,
+          col: t > 0.82 ? [0.45, 0.88, 1.0] : [0.85, 0.32, 0.92],
+          size: t > 0.82 ? 2.4 : 1.5,
+        });
+      }
+    }
+    return { forePts, hindPts, bodyPts };
+  }
+
+  yield* buildScene();
+  const tpl = buildButterflyTemplate();
+
+  const butterflies = [];
+  for (let i = 0; i < N_BFLIES; i++) {
+    const startSpot = i < 2 && landingSpots[i * 2] ? landingSpots[i * 2] : null;
+    if (startSpot) startSpot.occupied = true;
+    butterflies.push({
+      id: i,
+      pos: startSpot ? [...startSpot.pos] : [rnd(-1.6, 1.6), rnd(-1.1, 1.5), rnd(0.4, 1.4)],
+      vel: [0, 0, 0],
+      target: [rnd(-1.4, 1.4), rnd(-1.0, 1.4), rnd(0.4, 1.3)],
+      yaw: rnd(0, TAU),
+      pitch: 0.35,
+      state: startSpot ? "perched" : "flying",
+      spot: startSpot,
+      stateTimer: rnd(2.5, 6.5),
+      flapPhase: rnd(0, TAU),
+      scale: rnd(0.86, 1.18),
+      orbitBias: (i % 2 === 0 ? 1 : -1) * rnd(0.5, 1.2),
+    });
+  }
+
+  return { pts: PTS.data(), hair: HAIR.data(), pollen: POLLEN.data(), landingSpots, tpl, butterflies, rand, rnd };
+}
+
+// ---------------------------------------------------------------------------------------------
+// WebGL shaders (the original vertex shader; the fragment shader outputs premultiplied alpha so
+// the canvas can be transparent and sit on the page background)
+// ---------------------------------------------------------------------------------------------
+const VS = `
+attribute vec3 aPos, aCol, aVec;
+attribute vec2 aSF;
+uniform mat3 uR;
+uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair, uMode, uPulse;
+varying vec4 vC;
+
+vec3 flow(vec3 p, float t){
+  return vec3(
+    sin(p.y*1.8 + t*0.55) + 0.6*sin(p.z*3.0 + p.x*1.3 + t*0.37),
+    sin(p.x*2.1 + t*0.47 + 1.7) + 0.6*sin(p.z*2.6 - t*0.41 + p.y*0.9),
+    sin(p.x*2.8 + p.y*1.1 + t*0.43) + 0.6*sin(p.y*2.4 - t*0.52)
+  );
+}
+
+void main(){
+  float s = aSF.x, tip = aSF.y;
+  vec3 p = aPos;
+
+  if (uMode < 0.5) {
+    p += 0.042 * flow(p, uT);
+    p += 0.011 * flow(p*3.7 + 4.0, uT*1.9);
+    p += 0.0032 * vec3(sin(uT*2.3 + s*90.0), cos(uT*2.9 + s*70.0), sin(uT*1.7 + s*50.0));
+    vec3 hv = aVec * uHair * (0.7 + 0.5*sin(uT*1.4 + s*40.0));
+    hv += length(aVec) * 0.4 * vec3(sin(uT*2.1 + s*61.0), cos(uT*1.7 + s*47.0), sin(uT*1.3 + s*29.0));
+    p += tip * hv;
+  } else if (uMode < 1.5) {
+    p += 0.18 * flow(p * 1.1, uT * 0.85);
+    p.y += sin(uT * 0.9 + s * 25.0) * 0.14;
+  }
+
+  vec3 q = uR * p;
+  float w = 6.2 - q.z;
+  gl_Position = vec4(q.x * uF / uAsp, (q.y + 0.16) * uF, (-q.z * 0.15 - uBias) * w, w);
+
+  float sizeMult = (uMode > 1.5) ? (s * 0.62) : (uMode > 0.5 ? (0.8 + 0.7 * sin(uT * 3.2 + s * 40.0)) : 1.0);
+  gl_PointSize = uPs * sizeMult * 6.2 / w;
+
+  vec3 col = aCol * (1.0 + uPulse * 0.38 * sin(uT * 2.6 - length(aPos.xy) * 2.2));
+  vC = vec4(col, uAlpha * (uMode > 1.5 ? 0.95 : (1.0 - 0.45 * tip)));
+}`;
+
+const FS = `
+precision mediump float;
+varying vec4 vC;
+void main(){
+  gl_FragColor = vec4(vC.rgb * vC.a, vC.a);
+}`;
+
+const MIN_ZOOM = 0.7;
+const MAX_ZOOM = 2.2;
+const DEFAULT_ZOOM = 0.98;
+
+/**
+ * stage : the .bouquet-stage element. It holds .bouquet-loading, optional [data-zoom] buttons and the
+ *         static .bouquet-fallback. The canvas is created here when the scene is ready.
+ * opts  : { density: 0..1, low: boolean (phone / weak device), reduced: boolean (prefers-reduced-motion) }
+ */
+function createBouquet(stage, { density = 1, low = false, reduced = false } = {}) {
+  let state = "idle"; // idle | building | ready | failed | destroyed
+  let scene = null;
+  let canvas = null, gl = null, prog = null, loc = null, U = null, B = null, BFLY_ARR = null;
+  let near = false, visible = false, raf = 0, buildRaf = 0, releaseTimer = 0, ro = null;
+  let W = 1, H = 1, DPR = 1, dprScale = 1;
+  let glLost = false;
+  const listeners = [];
+  const on = (el, type, fn, opt) => {
+    el.addEventListener(type, fn, opt);
+    listeners.push(() => el.removeEventListener(type, fn, opt));
+  };
+
+  const cam = { yaw: 0, pitch: 0.04, tYaw: 0, tPitch: 0.04, dragging: false, lx: 0, ly: 0, moved: false };
+  const zoom = { cur: DEFAULT_ZOOM, target: DEFAULT_ZOOM };
+  const autoOrbit = !reduced;
+  const nectarPulse = 0.25;
+  let t = 0, last = 0, accDt = 0, cntDt = 0;
+
+  const setState = (s) => {
+    state = s;
+    stage.dataset.state = s;
+  };
+  const showFallback = () => {
+    stage.classList.add("no-webgl");
+    stage.dataset.mode = "fallback";
+  };
+
+  // ---- scene generation, spread over many frames --------------------------------------------
+  function startBuild() {
+    if (state !== "idle") return;
+    setState("building");
+    stage.classList.add("is-loading");
+    const gen = generate(density);
+    const budget = low ? 7 : 10; // ms of work per frame
+    const pump = () => {
+      buildRaf = 0;
+      if (state !== "building") return;
+      const t0 = performance.now();
+      let r;
+      try {
+        do {
+          r = gen.next();
+        } while (!r.done && performance.now() - t0 < budget);
+      } catch (e) {
+        return fail(e);
+      }
+      if (r.done) {
+        scene = r.value;
+        buildFinished();
+      } else {
+        buildRaf = requestAnimationFrame(pump);
+      }
+    };
+    buildRaf = requestAnimationFrame(pump);
+  }
+
+  function buildFinished() {
+    try {
+      const nPts = scene.tpl.forePts.length * 2 + scene.tpl.hindPts.length * 2 + scene.tpl.bodyPts.length;
+      BFLY_ARR = new Float32Array(N_BFLIES * nPts * 11);
+      canvas = document.createElement("canvas");
+      canvas.className = "bouquet-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      stage.insertBefore(canvas, stage.querySelector(".bouquet-loading"));
+      initGL();
+      attachInput();
+      sizeCanvas();
+      ro = new ResizeObserver(() => sizeCanvas());
+      ro.observe(stage);
+      setState("ready");
+      stage.dataset.mode = "webgl";
+      stage.classList.remove("is-loading");
+      stage.classList.add("is-ready");
+      if (visible) startLoop();
+    } catch (e) {
+      fail(e);
+    }
+  }
+
+  function fail() {
+    if (state === "destroyed") return;
+    teardown();
+    setState("failed");
+    stage.classList.remove("is-loading");
+    showFallback();
+  }
+
+  // ---- WebGL resources (re-created after a lost context) ------------------------------------
+  function sh(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function buf(arr, usage = gl.STATIC_DRAW) {
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, arr, usage);
+    return { b, n: arr.length / 11 };
+  }
+  function initGL() {
+    if (!gl) {
+      const opts = { antialias: !low, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: "high-performance" };
+      gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
+      if (!gl) throw new Error("WebGL unavailable");
+      on(canvas, "webglcontextlost", (e) => {
+        e.preventDefault();
+        glLost = true;
+        stopLoop();
+      });
+      on(canvas, "webglcontextrestored", () => {
+        glLost = false;
+        try {
+          initGL();
+          sizeCanvas();
+          if (visible) startLoop();
+        } catch (err) {
+          fail(err);
+        }
+      });
+    }
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    loc = {};
+    for (const n of ["aPos", "aCol", "aVec", "aSF"]) loc[n] = gl.getAttribLocation(prog, n);
+    U = {};
+    for (const n of ["uR", "uT", "uF", "uAsp", "uPs", "uAlpha", "uBias", "uHair", "uMode", "uPulse"]) U[n] = gl.getUniformLocation(prog, n);
+    B = { pts: buf(scene.pts), hair: buf(scene.hair), pollen: buf(scene.pollen), bfly: buf(BFLY_ARR, gl.DYNAMIC_DRAW) };
+  }
+  function bind(o) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, o.b);
+    const S = 44;
+    gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, S, 0);
+    gl.enableVertexAttribArray(loc.aCol); gl.vertexAttribPointer(loc.aCol, 3, gl.FLOAT, false, S, 12);
+    gl.enableVertexAttribArray(loc.aVec); gl.vertexAttribPointer(loc.aVec, 3, gl.FLOAT, false, S, 24);
+    gl.enableVertexAttribArray(loc.aSF); gl.vertexAttribPointer(loc.aSF, 2, gl.FLOAT, false, S, 36);
+  }
+
+  function sizeCanvas() {
+    if (!canvas || !gl) return;
+    const cw = Math.max(1, stage.clientWidth), ch = Math.max(1, stage.clientHeight);
+    DPR = Math.min(window.devicePixelRatio || 1, 2) * dprScale;
+    W = cw;
+    H = ch;
+    canvas.width = Math.max(1, Math.round(cw * DPR));
+    canvas.height = Math.max(1, Math.round(ch * DPR));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+
+  // ---- butterflies (unchanged behaviour of the original) ------------------------------------
+  function updateButterflies(dt, elapsed) {
+    const { butterflies, landingSpots, tpl, rand, rnd } = scene;
+    let ptr = 0;
+    for (const b of butterflies) {
+      b.stateTimer -= dt;
+
+      if (b.state === "perched") {
+        b.flapPhase += dt * 2.1;
+        if (b.spot) {
+          b.pos[0] = b.spot.pos[0] + b.spot.normal[0] * 0.03;
+          b.pos[1] = b.spot.pos[1] + b.spot.normal[1] * 0.03;
+          b.pos[2] = b.spot.pos[2] + b.spot.normal[2] * 0.03;
+        }
+        if (b.stateTimer <= 0) {
+          if (b.spot) {
+            b.spot.occupied = false;
+            b.spot = null;
+          }
+          b.state = "flying";
+          b.stateTimer = rnd(4.0, 8.0);
+          b.target = [rnd(-1.7, 1.7), rnd(-1.2, 1.6), rnd(0.45, 1.55)];
+        }
+      } else {
+        b.flapPhase += dt * (b.state === "approaching" ? 16.5 : 13.5);
+
+        if (b.state === "flying" && b.stateTimer <= 0) {
+          const freeSpots = landingSpots.filter((s) => !s.occupied);
+          if (freeSpots.length > 0 && rand() < 0.72) {
+            const chosen = freeSpots[(rand() * freeSpots.length) | 0];
+            chosen.occupied = true;
+            b.spot = chosen;
+            b.state = "approaching";
+            b.stateTimer = 7.0;
+          } else {
+            b.target = [rnd(-1.75, 1.75), rnd(-1.25, 1.65), rnd(0.45, 1.55)];
+            b.stateTimer = rnd(2.2, 4.5);
+          }
+        }
+
+        const goal = b.state === "approaching" && b.spot ? b.spot.pos : b.target;
+        const dx = goal[0] - b.pos[0], dy = goal[1] - b.pos[1], dz = goal[2] - b.pos[2];
+        const dist = Math.hypot(dx, dy, dz) || 0.001;
+
+        if (b.state === "approaching" && dist < 0.09) {
+          b.state = "perched";
+          b.stateTimer = rnd(4.5, 9.0);
+        } else if (b.state === "flying" && dist < 0.25) {
+          b.target = [
+            Math.cos(elapsed * 0.6 + b.id * 2.1) * rnd(0.9, 1.85),
+            Math.sin(elapsed * 0.5 + b.id * 1.7) * rnd(0.8, 1.55),
+            rnd(0.45, 1.5),
+          ];
+        }
+
+        const speed = b.state === "approaching" ? Math.min(1.15, 0.35 + dist * 0.9) : 1.05;
+        const flutterY = Math.sin(b.flapPhase) * 0.14;
+        const desiredVx = (dx / dist) * speed + Math.cos(elapsed * 1.9 + b.id) * 0.22 * b.orbitBias;
+        const desiredVy = (dy / dist) * speed + flutterY;
+        const desiredVz = (dz / dist) * speed + Math.sin(elapsed * 1.6 + b.id) * 0.18;
+
+        const k = Math.min(1, dt * 3.4);
+        b.vel[0] += (desiredVx - b.vel[0]) * k;
+        b.vel[1] += (desiredVy - b.vel[1]) * k;
+        b.vel[2] += (desiredVz - b.vel[2]) * k;
+        b.pos[0] += b.vel[0] * dt;
+        b.pos[1] += b.vel[1] * dt;
+        b.pos[2] += b.vel[2] * dt;
+
+        const targetYaw = Math.atan2(-b.vel[0], b.vel[1]);
+        let diffYaw = targetYaw - b.yaw;
+        while (diffYaw > Math.PI) diffYaw -= TAU;
+        while (diffYaw < -Math.PI) diffYaw += TAU;
+        b.yaw += diffYaw * Math.min(1, dt * 5.0);
+      }
+
+      const flapAngle = b.state === "perched" ? 0.28 + 0.58 * Math.pow(0.5 + 0.5 * Math.sin(b.flapPhase), 1.6) : Math.sin(b.flapPhase) * 0.92;
+      const hindFlap = flapAngle * 0.88 - 0.08;
+      const cy = Math.cos(b.yaw), sy = Math.sin(b.yaw);
+      const cp = Math.cos(b.pitch), sp = Math.sin(b.pitch);
+      const sc = b.scale;
+
+      const writePt = (lx, ly, lz, col, sz) => {
+        const sx = lx * sc, sy0 = ly * sc, sz0 = lz * sc;
+        const py = sy0 * cp - sz0 * sp;
+        const pz = sy0 * sp + sz0 * cp;
+        BFLY_ARR[ptr++] = b.pos[0] + (sx * cy - py * sy);
+        BFLY_ARR[ptr++] = b.pos[1] + (sx * sy + py * cy);
+        BFLY_ARR[ptr++] = b.pos[2] + pz;
+        BFLY_ARR[ptr++] = col[0];
+        BFLY_ARR[ptr++] = col[1];
+        BFLY_ARR[ptr++] = col[2];
+        BFLY_ARR[ptr++] = 0;
+        BFLY_ARR[ptr++] = 0;
+        BFLY_ARR[ptr++] = 0;
+        BFLY_ARR[ptr++] = sz;
+        BFLY_ARR[ptr++] = 1.0;
+      };
+
+      const cf = Math.cos(flapAngle), sf = Math.sin(flapAngle);
+      for (let i = 0; i < tpl.forePts.length; i++) {
+        const p = tpl.forePts[i];
+        const rx = p.x * cf - p.z * sf, rz = p.x * sf + p.z * cf;
+        writePt(rx, p.y, rz, p.col, p.size);
+        writePt(-rx, p.y, rz, p.col, p.size);
+      }
+      const ch = Math.cos(hindFlap), sh2 = Math.sin(hindFlap);
+      for (let i = 0; i < tpl.hindPts.length; i++) {
+        const p = tpl.hindPts[i];
+        const rx = p.x * ch - p.z * sh2, rz = p.x * sh2 + p.z * ch;
+        writePt(rx, p.y, rz, p.col, p.size);
+        writePt(-rx, p.y, rz, p.col, p.size);
+      }
+      for (let i = 0; i < tpl.bodyPts.length; i++) {
+        const p = tpl.bodyPts[i];
+        writePt(p.x, p.y, p.z, p.col, p.size);
+      }
+    }
+  }
+
+  // ---- render loop (runs only while the bouquet is on screen) --------------------------------
+  function geom() {
+    const asp = canvas.width / canvas.height;
+    const baseF = Math.min(6.2 / 2.25, (6.2 * asp) / 2.0);
+    return { asp, F: baseF * zoom.cur };
+  }
+
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (glLost || !gl) return;
+    const rawDt = (now - last) / 1000;
+    const dt = Math.min(0.05, rawDt);
+    last = now;
+    t += dt;
+
+    // adaptive resolution: if the device cannot keep ~30fps, render fewer pixels
+    accDt += rawDt;
+    if (++cntDt === 45) {
+      if (accDt / cntDt > 0.034 && dprScale > 0.5) {
+        dprScale = Math.max(0.5, dprScale * 0.75);
+        sizeCanvas();
+      }
+      accDt = 0;
+      cntDt = 0;
+    }
+
+    if (autoOrbit && !cam.dragging) {
+      cam.tYaw = Math.sin(t * 0.26) * 0.28;
+      cam.tPitch = Math.sin(t * 0.19 + 0.8) * 0.08 + 0.04;
+    }
+    cam.yaw += (cam.tYaw - cam.yaw) * 0.06;
+    cam.pitch += (cam.tPitch - cam.pitch) * 0.06;
+    zoom.cur += (zoom.target - zoom.cur) * 0.08;
+
+    updateButterflies(dt, t);
+    gl.bindBuffer(gl.ARRAY_BUFFER, B.bfly.b);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, BFLY_ARR);
+
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    const cx = Math.cos(cam.pitch), sx = Math.sin(cam.pitch);
+    const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+    const { asp, F } = geom();
+
+    gl.useProgram(prog);
+    gl.depthMask(true);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+
+    gl.uniformMatrix3fv(U.uR, false, R);
+    gl.uniform1f(U.uT, t);
+    gl.uniform1f(U.uAsp, asp);
+    gl.uniform1f(U.uF, F);
+    gl.uniform1f(U.uPs, Math.max(1.8, (Math.min(canvas.height, canvas.width * 1.2) / 900) * 2.65 * Math.sqrt(zoom.cur)));
+    gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55));
+    gl.uniform1f(U.uPulse, nectarPulse);
+
+    // 1. flowers, stems, leaves, anthers (opaque)
+    gl.disable(gl.BLEND);
+    gl.uniform1f(U.uMode, 0.0);
+    gl.uniform1f(U.uAlpha, 1.0);
+    gl.uniform1f(U.uBias, 0.0);
+    bind(B.pts);
+    gl.drawArrays(gl.POINTS, 0, B.pts.n);
+
+    // 2. electric-blue rim cilia
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.uniform1f(U.uAlpha, 0.74);
+    gl.uniform1f(U.uBias, 0.004);
+    bind(B.hair);
+    gl.drawArrays(gl.LINES, 0, B.hair.n);
+
+    // 3. floating nectar & stardust
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.uniform1f(U.uMode, 1.0);
+    gl.uniform1f(U.uAlpha, 0.78);
+    bind(B.pollen);
+    gl.drawArrays(gl.POINTS, 0, B.pollen.n);
+
+    // 4. butterflies
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(true);
+    gl.uniform1f(U.uMode, 2.0);
+    gl.uniform1f(U.uAlpha, 1.0);
+    gl.uniform1f(U.uBias, 0.008);
+    bind(B.bfly);
+    gl.drawArrays(gl.POINTS, 0, B.bfly.n);
+
+    if ((cntDt & 15) === 0) stage.dataset.t = t.toFixed(1); // small heartbeat (handy for testing)
+  }
+
+  function startLoop() {
+    if (raf || state !== "ready" || !gl || glLost) return;
+    last = performance.now();
+    accDt = 0;
+    cntDt = 0;
+    raf = requestAnimationFrame(loop);
+  }
+  function stopLoop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  // ---- input: drag to turn, tap to call butterflies, pinch / buttons / Ctrl+wheel to zoom -----
+  function attachInput() {
+    const ptrs = new Map();
+    let pinchD = 0;
+
+    on(canvas, "pointerdown", (e) => {
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 1) {
+        cam.dragging = true;
+        cam.moved = false;
+        cam.lx = e.clientX;
+        cam.ly = e.clientY;
+      } else if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        pinchD = Math.hypot(a.x - b.x, a.y - b.y);
+        cam.dragging = false;
+        cam.moved = true;
+      }
+    });
+    on(canvas, "pointermove", (e) => {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinchD > 0) zoom.target = clamp(zoom.target * (d / pinchD), MIN_ZOOM, MAX_ZOOM);
+        pinchD = d;
+        return;
+      }
+      if (!cam.dragging) return;
+      const dx = e.clientX - cam.lx, dy = e.clientY - cam.ly;
+      if (Math.hypot(dx, dy) > 4) cam.moved = true;
+      cam.tYaw += dx * 0.0065;
+      cam.tPitch = clamp(cam.tPitch + dy * 0.0055, -0.75, 0.75);
+      cam.lx = e.clientX;
+      cam.ly = e.clientY;
+    });
+    const release = (e, cancelled) => {
+      if (!ptrs.has(e.pointerId)) return;
+      const single = ptrs.size === 1;
+      ptrs.delete(e.pointerId);
+      if (single && cam.dragging && !cam.moved && !cancelled) callButterflies(e);
+      cam.dragging = false;
+      pinchD = 0;
+    };
+    on(canvas, "pointerup", (e) => release(e, false));
+    on(canvas, "pointercancel", (e) => release(e, true));
+
+    // Only Ctrl/Cmd + wheel (and trackpad pinch) zooms; a plain wheel keeps scrolling the page.
+    on(
+      canvas,
+      "wheel",
+      (e) => {
+        if (!(e.ctrlKey || e.metaKey)) return;
+        e.preventDefault();
+        zoom.target = clamp(zoom.target * Math.exp(-e.deltaY * 0.0022), MIN_ZOOM, MAX_ZOOM);
+      },
+      { passive: false }
+    );
+
+    stage.querySelectorAll("[data-zoom]").forEach((btn) =>
+      on(btn, "click", () => {
+        const f = btn.dataset.zoom === "in" ? 1.2 : 1 / 1.2;
+        zoom.target = clamp(zoom.target * f, MIN_ZOOM, MAX_ZOOM);
+      })
+    );
+  }
+
+  function callButterflies(e) {
+    if (!scene) return;
+    const rect = canvas.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    const { asp, F } = geom();
+    const worldX = clamp(nx * ((6.2 * asp) / F), -1.9, 1.9);
+    const worldY = clamp(ny * (6.2 / F) - 0.16, -1.5, 1.8);
+    const { butterflies, rnd } = scene;
+    butterflies.forEach((b, idx) => {
+      if (b.spot) {
+        b.spot.occupied = false;
+        b.spot = null;
+      }
+      b.state = "flying";
+      b.stateTimer = rnd(3.5, 6.0);
+      const ang = (idx / N_BFLIES) * TAU;
+      b.target = [worldX + Math.cos(ang) * 0.35, worldY + Math.sin(ang) * 0.35, rnd(0.55, 1.25)];
+    });
+  }
+
+  // ---- lifecycle -----------------------------------------------------------------------------
+  /** Free GPU + CPU memory (the scene is rebuilt if she comes back). */
+  function teardown() {
+    stopLoop();
+    if (buildRaf) cancelAnimationFrame(buildRaf);
+    buildRaf = 0;
+    if (ro) ro.disconnect();
+    ro = null;
+    listeners.splice(0).forEach((off) => off());
+    if (gl && !glLost) {
+      try {
+        if (B) Object.values(B).forEach((o) => gl.deleteBuffer(o.b));
+        if (prog) gl.deleteProgram(prog);
+        const ext = gl.getExtension("WEBGL_lose_context");
+        if (ext) ext.loseContext();
+      } catch (_) { /* ignore */ }
+    }
+    if (canvas) canvas.remove();
+    canvas = gl = prog = loc = U = B = BFLY_ARR = scene = null;
+    glLost = false;
+  }
+
+  function release() {
+    if (state === "building" || state === "ready") {
+      teardown();
+      setState("idle");
+      stage.classList.remove("is-ready", "is-loading");
+      delete stage.dataset.mode;
+    }
+  }
+
+  const nearIO = new IntersectionObserver(
+    (entries) => {
+      near = entries[entries.length - 1].isIntersecting;
+      clearTimeout(releaseTimer);
+      if (near) {
+        if (state === "idle") startBuild();
+      } else if (state === "building" || state === "ready") {
+        releaseTimer = setTimeout(release, 30000); // far away for 30 s -> free the memory
+      }
+    },
+    { rootMargin: "900px 0px 900px 0px" }
+  );
+  const viewIO = new IntersectionObserver(
+    (entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (visible) startLoop();
+      else stopLoop();
+    },
+    { threshold: 0 }
+  );
+  nearIO.observe(stage);
+  viewIO.observe(stage);
+
+  const onHide = () => destroy();
+  addEventListener("pagehide", onHide);
+
+  function destroy() {
+    if (state === "destroyed") return;
+    clearTimeout(releaseTimer);
+    nearIO.disconnect();
+    viewIO.disconnect();
+    removeEventListener("pagehide", onHide);
+    teardown();
+    setState("destroyed");
+  }
+
+  return { destroy };
+}
+
+return { createBouquet };
+})();
+
 const __m_experience = (function () {
 // The main scroll-based birthday website (opened by "YES").
 // All text comes from src/config/config.js.
 
-const { $, $$, esc, floaters, confetti, initReveal, initParallax } = __m_dom;
+const { $, $$, esc, confetti, initReveal, initParallax } = __m_dom;
 const { createTree } = __m_tree;
 const { isRealUrl } = __m_music;
+const { createBouquet } = __m_bouquet;
+const { startHeartStream, initPointerHearts } = __m_hearts;
 
 // Built-in pink placeholder (an inline image, so no file is needed).
 function photoPlaceholder(i) {
@@ -1201,11 +2544,18 @@ const letters = (text) => {
     .join(" ");
 };
 
+// Where the heart attached to the hero flower sits inside the garden artwork (viewBox 0 -34 360 184).
+// The floating hearts start here, behind the heart.
+const HEART_AT = { x: 192, y: -10 };
+const GARDEN_VB = { x: 0, y: -34, w: 360, h: 184 };
+const HEART_PATH = "M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2 0 3.5 1 5.3 3 1.8-2 3.3-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z";
+
 function gardenSVG() {
   const cols = ["#ff5f8f", "#ff9a3c", "#ffd23f", "#b05cff", "#ff7aa8", "#ffffff", "#e63957", "#f9c5d4", "#ff6b6b"];
   let out = "";
   const n = 9;
   for (let i = 0; i < n; i++) {
+    if (i === 4) continue; // the centre is the hero flower below
     const x = 22 + i * 39;
     const hgt = 52 + ((i * 37) % 48);
     const topY = 140 - hgt;
@@ -1221,7 +2571,50 @@ function gardenSVG() {
         <g transform="translate(${x + lean} ${topY})">${petals}<circle r="6" fill="#ffd86b"/></g>
       </g>`;
   }
-  return `<svg class="garden" viewBox="0 0 360 150" aria-hidden="true">${out}</svg>`;
+  const heroPetals = [0, 60, 120, 180, 240, 300]
+    .map((a) => `<ellipse cx="0" cy="-11" rx="7.5" ry="11" fill="#ff8fc4" stroke="rgba(120,20,80,.22)" stroke-width=".8" transform="rotate(${a})"/>`)
+    .join("");
+  const hero = `
+      <g class="sway sway-hero" style="transform-origin:180px 150px">
+        <path d="M180 150 C174 112 188 72 180 34" stroke="#5aa86a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="190" cy="104" rx="9" ry="3.4" fill="#6cc27c" transform="rotate(-28 190 104)"/>
+        <ellipse cx="170" cy="86" rx="9" ry="3.4" fill="#6cc27c" transform="rotate(28 170 86)"/>
+        <path d="M180 24 C177 10 190 4 192 -4" stroke="#5aa86a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g transform="translate(180 34)">${heroPetals}<circle r="9" fill="#fff3fa"/><circle r="5" fill="#ffd86b"/></g>
+        <g transform="translate(${HEART_AT.x} ${HEART_AT.y})">
+          <circle r="22" fill="url(#heartGlow)"/>
+          <g class="heart-attached"><path transform="translate(-14.4 -14.4) scale(1.2)" d="${HEART_PATH}" fill="url(#heartGrad)" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></g>
+        </g>
+      </g>`;
+  return `<svg class="garden" viewBox="${GARDEN_VB.x} ${GARDEN_VB.y} ${GARDEN_VB.w} ${GARDEN_VB.h}" aria-hidden="true">
+    <defs>
+      <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab8"/><stop offset="1" stop-color="#a77bff"/></linearGradient>
+      <radialGradient id="heartGlow"><stop offset="0" stop-color="#ff8fcf" stop-opacity=".55"/><stop offset="1" stop-color="#ff8fcf" stop-opacity="0"/></radialGradient>
+    </defs>${out}${hero}</svg>`;
+}
+
+// Simple illustrated bouquet shown only if the device has no WebGL.
+function bouquetFallbackSVG() {
+  const lily = (cx, cy, s, rot) => {
+    const petals = [0, 60, 120, 180, 240, 300]
+      .map((a) => `<path d="M0 0 C-14 -16 -12 -44 0 -58 C12 -44 14 -16 0 0Z" fill="url(#fbPetal)" stroke="rgba(255,255,255,.25)" stroke-width="1" transform="rotate(${a})"/>`)
+      .join("");
+    const stamens = [-28, 0, 28, 56, -56]
+      .map((a) => `<path d="M0 0 L0 -26" stroke="#9be57a" stroke-width="2" transform="rotate(${a})"/><circle cy="-27" r="3" fill="#ffb02e" transform="rotate(${a})"/>`)
+      .join("");
+    return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${s})">${petals}<circle r="7" fill="#c6ff7a"/>${stamens}</g>`;
+  };
+  const stems = [[110, 90], [200, 70], [290, 90], [150, 140], [250, 140]]
+    .map(([x, y]) => `<path d="M${x} ${y} Q${(x + 200) / 2} 250 200 330" stroke="#3f9a55" stroke-width="4" fill="none" stroke-linecap="round"/>`)
+    .join("");
+  return `
+  <svg viewBox="0 0 400 340" role="img" aria-label="A bouquet of pink and blue lilies">
+    <defs><radialGradient id="fbPetal" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#ff2e8a"/><stop offset=".55" stop-color="#d63fc8"/><stop offset="1" stop-color="#2f6bff"/></radialGradient></defs>
+    ${stems}
+    ${lily(110, 100, 0.9, -14)}${lily(290, 100, 0.9, 14)}${lily(200, 78, 1.1, 0)}${lily(150, 150, 0.85, -8)}${lily(250, 150, 0.85, 8)}
+    <g class="fb-bfly fb-b1"><path d="M0 0 C-16 -18 -26 -2 -10 6 C-22 14 -8 22 0 8 C8 22 22 14 10 6 C26 -2 16 -18 0 0Z" fill="#ff4fa6" stroke="#4d7cff" stroke-width="2"/></g>
+    <g class="fb-bfly fb-b2"><path d="M0 0 C-16 -18 -26 -2 -10 6 C-22 14 -8 22 0 8 C8 22 22 14 10 6 C26 -2 16 -18 0 0Z" fill="#6a8bff" stroke="#ff4fa6" stroke-width="2"/></g>
+  </svg>`;
 }
 
 function cakeSVG() {
@@ -1261,25 +2654,36 @@ function buildExperience(root, cfg) {
 
   root.innerHTML = `
   <section class="sec pov" id="pov">
-    <div class="floaters" data-fx="glow"></div>
     <h1 class="pov-title" aria-label="${esc(cfg.pov)}">${letters(cfg.pov)}</h1>
-    <p class="scroll-hint">${esc(cfg.povHint)}<span>⌄</span></p>
   </section>
 
   <section class="sec tree-sec" id="tree-sec">
-    <div class="floaters" data-fx="glow"></div>
     <canvas id="tree-canvas" aria-label="A tree growing and filling with hearts"></canvas>
     <p class="tree-caption reveal">${esc(cfg.treeCaption)} 💖</p>
   </section>
 
   <section class="sec message" id="message">
-    <div class="floaters" data-fx="hearts"></div>
     <div class="message-inner">
       <h2 class="script-title reveal">${title}</h2>
       <div class="rule reveal"><i></i><b>✿</b><i></i></div>
       ${cfg.message.paragraphs.map((p) => `<p class="serif-text words reveal">${words(p)}</p>`).join("")}
       <p class="signature reveal">${esc(cfg.message.signature)}</p>
     </div>
+  </section>
+
+  <section class="sec bouquet-sec" id="bouquet-sec">
+    <h2 class="script-title reveal">${esc(cfg.bouquet.title)}</h2>
+    <p class="subtitle reveal">${esc(cfg.bouquet.subtitle)}</p>
+    <div class="bouquet-stage reveal" id="bouquet-stage" role="img" aria-label="An interactive 3D bouquet of pink and blue lilies with butterflies">
+      <div class="bouquet-glow" aria-hidden="true"></div>
+      <div class="bouquet-loading" aria-hidden="true"><span>${esc(cfg.bouquet.loading)}</span></div>
+      <div class="bouquet-fallback" aria-hidden="true">${bouquetFallbackSVG()}</div>
+      <div class="bouquet-ctrl">
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <p class="bouquet-hint reveal">${esc(cfg.bouquet.hint)}</p>
   </section>
 
   <section class="sec gallery" id="gallery">
@@ -1299,7 +2703,6 @@ function buildExperience(root, cfg) {
   </section>
 
   <section class="sec cake-sec" id="cake-sec">
-    <div class="floaters" data-fx="dots"></div>
     <h2 class="script-title reveal">${esc(cfg.cake.title)}</h2>
     <p class="subtitle reveal">${esc(cfg.cake.hint)}</p>
     <div class="cake-wrap reveal">${cakeSVG()}</div>
@@ -1320,25 +2723,18 @@ function buildExperience(root, cfg) {
   </section>
 
   <section class="sec final" id="final">
-    <div class="floaters" data-fx="hearts"></div>
     <div class="final-inner">
       <p class="final-sub reveal">${esc(cfg.final.sub)}</p>
       <h2 class="final-msg reveal">${esc(cfg.final.message)}</h2>
       <button class="btn btn-ghost reveal" id="to-top">↑ ${esc(cfg.final.backToTop)}</button>
     </div>
-    <div class="garden-wrap" data-speed="-0.06">${gardenSVG()}</div>
+    <div class="garden-wrap" data-speed="-0.06">
+      <div class="garden-stage" id="garden-stage">
+        <div class="heart-stream" aria-hidden="true"></div>
+        ${gardenSVG()}
+      </div>
+    </div>
   </section>`;
-
-  // ambient particles
-  $$(".floaters", root).forEach((el) => {
-    const fx = el.dataset.fx;
-    if (fx === "glow") floaters(el, { kind: "dot", dir: "rise", count: 26, size: [3, 8], palette: ["#ffb3cf", "#ffffff", "#ff7aa8", "#e3b5ff"] });
-    if (fx === "hearts") {
-      floaters(el, { kind: "heart", dir: "rise", count: 10, size: [12, 24] });
-      floaters(el, { kind: "petal", dir: "fall", count: 10, size: [9, 16] });
-    }
-    if (fx === "dots") floaters(el, { kind: "dot", dir: "rise", count: 22, size: [3, 7], palette: ["#ffd98a", "#ffb3cf", "#ffffff"] });
-  });
 
   // photo fallback
   $$(".polaroid img", root).forEach((img) =>
@@ -1354,6 +2750,20 @@ function buildExperience(root, cfg) {
   const tree = createTree($("#tree-canvas", root));
   new IntersectionObserver((entries) => entries.forEach((e) => tree.setVisible(e.isIntersecting)), { threshold: 0.35 }).observe($("#tree-sec", root));
 
+  // 3D bouquet: builds when near the screen, renders only while visible
+  const low = window.innerWidth < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  const bouquet = createBouquet($("#bouquet-stage", root), {
+    density: low ? 0.7 : 1,
+    low: !!low,
+    reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  });
+
+  // the only ambient particles: hearts floating up from behind the heart on the bottom flower
+  startHeartStream($("#garden-stage", root), {
+    x: ((HEART_AT.x - GARDEN_VB.x) / GARDEN_VB.w) * 100 + "%",
+    y: ((HEART_AT.y - GARDEN_VB.y) / GARDEN_VB.h) * 100 + "%",
+  });
+
   // cake
   const cake = $("#cake", root);
   const blow = $("#blow", root);
@@ -1363,7 +2773,7 @@ function buildExperience(root, cfg) {
     blow.disabled = true;
     $("#cake-after", root).classList.add("in");
     const r = cake.getBoundingClientRect();
-    confetti(r.left + r.width / 2, r.top + r.height * 0.3, { count: 70 });
+    confetti(r.left + r.width / 2, r.top + r.height * 0.3, { count: 60, shape: "heart" });
   };
   blow.addEventListener("click", blowOut);
   cake.addEventListener("click", blowOut);
@@ -1375,7 +2785,7 @@ function buildExperience(root, cfg) {
     wish.setAttribute("aria-expanded", String(open));
     if (open) {
       const r = wish.getBoundingClientRect();
-      confetti(r.left + r.width / 2, r.top + r.height / 2, { count: 36, shape: "petal", colors: ["#f9c5d4", "#ff8fb3", "#ffffff", "#e3b5ff"] });
+      confetti(r.left + r.width / 2, r.top + r.height / 2, { count: 30, shape: "heart" });
     }
   });
 
@@ -1384,9 +2794,15 @@ function buildExperience(root, cfg) {
   initReveal(root);
   initParallax(root);
 
+  let stopPointerHearts = null;
   return {
     enter() {
       root.classList.add("entered");
+      if (!stopPointerHearts) stopPointerHearts = initPointerHearts(); // touch + mouse hearts
+    },
+    destroy() {
+      bouquet.destroy();
+      if (stopPointerHearts) stopPointerHearts();
     },
   };
 }
@@ -1440,7 +2856,6 @@ const config = {
   },
 
   pov: "POV: It's Her Birthday 💖🥳",
-  povHint: "scroll down",
   treeCaption: "making sure she feels special",
 
   message: {
@@ -1452,6 +2867,14 @@ const config = {
       "I hope this year brings you everything you wish for, and I hope I get to be there for every bit of it.",
     ],
     signature: "Always yours 💌",
+  },
+
+  // The 3D lily bouquet (between the message and the photos)
+  bouquet: {
+    title: "A bouquet, just for you 💐",
+    subtitle: "pink and blue lilies, picked out for your day",
+    hint: "drag to turn the flowers · tap to call the butterflies",
+    loading: "arranging your flowers…",
   },
 
   gallery: {
@@ -1529,6 +2952,7 @@ floaters($("#flower-floaters"), { kind: "petal", count: 16, size: [10, 20], pale
 // ---------- music ----------
 const music = new Music(config.musicUrl, config.musicTitle);
 bindPlayer(music, $("#music"));
+music.retryOnNextTap($("#music")); // only acts after YES, if the browser blocked playback
 
 // ---------- 1. blossom ----------
 let busy = false;
