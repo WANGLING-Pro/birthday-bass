@@ -34,10 +34,11 @@ export function floaters(
 
 /** Burst of confetti / petals from a screen point. */
 export function confetti(x, y, { count = 40, shape = "confetti", colors } = {}) {
-  const cols = colors || ["#ff5f8f", "#ffd23f", "#ff9a3c", "#b05cff", "#ffffff", "#f9c5d4", "#e63957"];
+  const heart = shape === "heart";
+  const cols = colors || (heart ? ["#ff7ab8", "#b57cff", "#ff9ccd", "#9d6bff", "#f562a8", "#d9a6ff"] : ["#ff5f8f", "#ffd23f", "#ff9a3c", "#b05cff", "#ffffff", "#f9c5d4", "#e63957"]);
   for (let i = 0; i < count; i++) {
     const el = document.createElement("i");
-    el.className = shape === "petal" ? "confetti petal-shape" : "confetti";
+    el.className = heart ? "confetti heart-shape" : shape === "petal" ? "confetti petal-shape" : "confetti";
     el.style.left = x + "px";
     el.style.top = y + "px";
     el.style.background = cols[i % cols.length];

@@ -1,9 +1,11 @@
 // The main scroll-based birthday website (opened by "YES").
 // All text comes from src/config/config.js.
 
-import { $, $$, esc, floaters, confetti, initReveal, initParallax } from "./dom.js";
+import { $, $$, esc, confetti, initReveal, initParallax } from "./dom.js";
 import { createTree } from "./tree.js";
 import { isRealUrl } from "./music.js";
+import { createBouquet } from "./bouquet.js";
+import { startHeartStream, initPointerHearts } from "./hearts.js";
 
 // Built-in pink placeholder (an inline image, so no file is needed).
 function photoPlaceholder(i) {
@@ -32,11 +34,18 @@ const letters = (text) => {
     .join(" ");
 };
 
+// Where the heart attached to the hero flower sits inside the garden artwork (viewBox 0 -34 360 184).
+// The floating hearts start here, behind the heart.
+const HEART_AT = { x: 192, y: -10 };
+const GARDEN_VB = { x: 0, y: -34, w: 360, h: 184 };
+const HEART_PATH = "M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2 0 3.5 1 5.3 3 1.8-2 3.3-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z";
+
 function gardenSVG() {
   const cols = ["#ff5f8f", "#ff9a3c", "#ffd23f", "#b05cff", "#ff7aa8", "#ffffff", "#e63957", "#f9c5d4", "#ff6b6b"];
   let out = "";
   const n = 9;
   for (let i = 0; i < n; i++) {
+    if (i === 4) continue; // the centre is the hero flower below
     const x = 22 + i * 39;
     const hgt = 52 + ((i * 37) % 48);
     const topY = 140 - hgt;
@@ -52,7 +61,50 @@ function gardenSVG() {
         <g transform="translate(${x + lean} ${topY})">${petals}<circle r="6" fill="#ffd86b"/></g>
       </g>`;
   }
-  return `<svg class="garden" viewBox="0 0 360 150" aria-hidden="true">${out}</svg>`;
+  const heroPetals = [0, 60, 120, 180, 240, 300]
+    .map((a) => `<ellipse cx="0" cy="-11" rx="7.5" ry="11" fill="#ff8fc4" stroke="rgba(120,20,80,.22)" stroke-width=".8" transform="rotate(${a})"/>`)
+    .join("");
+  const hero = `
+      <g class="sway sway-hero" style="transform-origin:180px 150px">
+        <path d="M180 150 C174 112 188 72 180 34" stroke="#5aa86a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="190" cy="104" rx="9" ry="3.4" fill="#6cc27c" transform="rotate(-28 190 104)"/>
+        <ellipse cx="170" cy="86" rx="9" ry="3.4" fill="#6cc27c" transform="rotate(28 170 86)"/>
+        <path d="M180 24 C177 10 190 4 192 -4" stroke="#5aa86a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g transform="translate(180 34)">${heroPetals}<circle r="9" fill="#fff3fa"/><circle r="5" fill="#ffd86b"/></g>
+        <g transform="translate(${HEART_AT.x} ${HEART_AT.y})">
+          <circle r="22" fill="url(#heartGlow)"/>
+          <g class="heart-attached"><path transform="translate(-14.4 -14.4) scale(1.2)" d="${HEART_PATH}" fill="url(#heartGrad)" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></g>
+        </g>
+      </g>`;
+  return `<svg class="garden" viewBox="${GARDEN_VB.x} ${GARDEN_VB.y} ${GARDEN_VB.w} ${GARDEN_VB.h}" aria-hidden="true">
+    <defs>
+      <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab8"/><stop offset="1" stop-color="#a77bff"/></linearGradient>
+      <radialGradient id="heartGlow"><stop offset="0" stop-color="#ff8fcf" stop-opacity=".55"/><stop offset="1" stop-color="#ff8fcf" stop-opacity="0"/></radialGradient>
+    </defs>${out}${hero}</svg>`;
+}
+
+// Simple illustrated bouquet shown only if the device has no WebGL.
+function bouquetFallbackSVG() {
+  const lily = (cx, cy, s, rot) => {
+    const petals = [0, 60, 120, 180, 240, 300]
+      .map((a) => `<path d="M0 0 C-14 -16 -12 -44 0 -58 C12 -44 14 -16 0 0Z" fill="url(#fbPetal)" stroke="rgba(255,255,255,.25)" stroke-width="1" transform="rotate(${a})"/>`)
+      .join("");
+    const stamens = [-28, 0, 28, 56, -56]
+      .map((a) => `<path d="M0 0 L0 -26" stroke="#9be57a" stroke-width="2" transform="rotate(${a})"/><circle cy="-27" r="3" fill="#ffb02e" transform="rotate(${a})"/>`)
+      .join("");
+    return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${s})">${petals}<circle r="7" fill="#c6ff7a"/>${stamens}</g>`;
+  };
+  const stems = [[110, 90], [200, 70], [290, 90], [150, 140], [250, 140]]
+    .map(([x, y]) => `<path d="M${x} ${y} Q${(x + 200) / 2} 250 200 330" stroke="#3f9a55" stroke-width="4" fill="none" stroke-linecap="round"/>`)
+    .join("");
+  return `
+  <svg viewBox="0 0 400 340" role="img" aria-label="A bouquet of pink and blue lilies">
+    <defs><radialGradient id="fbPetal" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#ff2e8a"/><stop offset=".55" stop-color="#d63fc8"/><stop offset="1" stop-color="#2f6bff"/></radialGradient></defs>
+    ${stems}
+    ${lily(110, 100, 0.9, -14)}${lily(290, 100, 0.9, 14)}${lily(200, 78, 1.1, 0)}${lily(150, 150, 0.85, -8)}${lily(250, 150, 0.85, 8)}
+    <g class="fb-bfly fb-b1"><path d="M0 0 C-16 -18 -26 -2 -10 6 C-22 14 -8 22 0 8 C8 22 22 14 10 6 C26 -2 16 -18 0 0Z" fill="#ff4fa6" stroke="#4d7cff" stroke-width="2"/></g>
+    <g class="fb-bfly fb-b2"><path d="M0 0 C-16 -18 -26 -2 -10 6 C-22 14 -8 22 0 8 C8 22 22 14 10 6 C26 -2 16 -18 0 0Z" fill="#6a8bff" stroke="#ff4fa6" stroke-width="2"/></g>
+  </svg>`;
 }
 
 function cakeSVG() {
@@ -92,25 +144,36 @@ export function buildExperience(root, cfg) {
 
   root.innerHTML = `
   <section class="sec pov" id="pov">
-    <div class="floaters" data-fx="glow"></div>
     <h1 class="pov-title" aria-label="${esc(cfg.pov)}">${letters(cfg.pov)}</h1>
-    <p class="scroll-hint">${esc(cfg.povHint)}<span>⌄</span></p>
   </section>
 
   <section class="sec tree-sec" id="tree-sec">
-    <div class="floaters" data-fx="glow"></div>
     <canvas id="tree-canvas" aria-label="A tree growing and filling with hearts"></canvas>
     <p class="tree-caption reveal">${esc(cfg.treeCaption)} 💖</p>
   </section>
 
   <section class="sec message" id="message">
-    <div class="floaters" data-fx="hearts"></div>
     <div class="message-inner">
       <h2 class="script-title reveal">${title}</h2>
       <div class="rule reveal"><i></i><b>✿</b><i></i></div>
       ${cfg.message.paragraphs.map((p) => `<p class="serif-text words reveal">${words(p)}</p>`).join("")}
       <p class="signature reveal">${esc(cfg.message.signature)}</p>
     </div>
+  </section>
+
+  <section class="sec bouquet-sec" id="bouquet-sec">
+    <h2 class="script-title reveal">${esc(cfg.bouquet.title)}</h2>
+    <p class="subtitle reveal">${esc(cfg.bouquet.subtitle)}</p>
+    <div class="bouquet-stage reveal" id="bouquet-stage" role="img" aria-label="An interactive 3D bouquet of pink and blue lilies with butterflies">
+      <div class="bouquet-glow" aria-hidden="true"></div>
+      <div class="bouquet-loading" aria-hidden="true"><span>${esc(cfg.bouquet.loading)}</span></div>
+      <div class="bouquet-fallback" aria-hidden="true">${bouquetFallbackSVG()}</div>
+      <div class="bouquet-ctrl">
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <p class="bouquet-hint reveal">${esc(cfg.bouquet.hint)}</p>
   </section>
 
   <section class="sec gallery" id="gallery">
@@ -130,7 +193,6 @@ export function buildExperience(root, cfg) {
   </section>
 
   <section class="sec cake-sec" id="cake-sec">
-    <div class="floaters" data-fx="dots"></div>
     <h2 class="script-title reveal">${esc(cfg.cake.title)}</h2>
     <p class="subtitle reveal">${esc(cfg.cake.hint)}</p>
     <div class="cake-wrap reveal">${cakeSVG()}</div>
@@ -151,25 +213,18 @@ export function buildExperience(root, cfg) {
   </section>
 
   <section class="sec final" id="final">
-    <div class="floaters" data-fx="hearts"></div>
     <div class="final-inner">
       <p class="final-sub reveal">${esc(cfg.final.sub)}</p>
       <h2 class="final-msg reveal">${esc(cfg.final.message)}</h2>
       <button class="btn btn-ghost reveal" id="to-top">↑ ${esc(cfg.final.backToTop)}</button>
     </div>
-    <div class="garden-wrap" data-speed="-0.06">${gardenSVG()}</div>
+    <div class="garden-wrap" data-speed="-0.06">
+      <div class="garden-stage" id="garden-stage">
+        <div class="heart-stream" aria-hidden="true"></div>
+        ${gardenSVG()}
+      </div>
+    </div>
   </section>`;
-
-  // ambient particles
-  $$(".floaters", root).forEach((el) => {
-    const fx = el.dataset.fx;
-    if (fx === "glow") floaters(el, { kind: "dot", dir: "rise", count: 26, size: [3, 8], palette: ["#ffb3cf", "#ffffff", "#ff7aa8", "#e3b5ff"] });
-    if (fx === "hearts") {
-      floaters(el, { kind: "heart", dir: "rise", count: 10, size: [12, 24] });
-      floaters(el, { kind: "petal", dir: "fall", count: 10, size: [9, 16] });
-    }
-    if (fx === "dots") floaters(el, { kind: "dot", dir: "rise", count: 22, size: [3, 7], palette: ["#ffd98a", "#ffb3cf", "#ffffff"] });
-  });
 
   // photo fallback
   $$(".polaroid img", root).forEach((img) =>
@@ -185,6 +240,20 @@ export function buildExperience(root, cfg) {
   const tree = createTree($("#tree-canvas", root));
   new IntersectionObserver((entries) => entries.forEach((e) => tree.setVisible(e.isIntersecting)), { threshold: 0.35 }).observe($("#tree-sec", root));
 
+  // 3D bouquet: builds when near the screen, renders only while visible
+  const low = window.innerWidth < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  const bouquet = createBouquet($("#bouquet-stage", root), {
+    density: low ? 0.7 : 1,
+    low: !!low,
+    reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  });
+
+  // the only ambient particles: hearts floating up from behind the heart on the bottom flower
+  startHeartStream($("#garden-stage", root), {
+    x: ((HEART_AT.x - GARDEN_VB.x) / GARDEN_VB.w) * 100 + "%",
+    y: ((HEART_AT.y - GARDEN_VB.y) / GARDEN_VB.h) * 100 + "%",
+  });
+
   // cake
   const cake = $("#cake", root);
   const blow = $("#blow", root);
@@ -194,7 +263,7 @@ export function buildExperience(root, cfg) {
     blow.disabled = true;
     $("#cake-after", root).classList.add("in");
     const r = cake.getBoundingClientRect();
-    confetti(r.left + r.width / 2, r.top + r.height * 0.3, { count: 70 });
+    confetti(r.left + r.width / 2, r.top + r.height * 0.3, { count: 60, shape: "heart" });
   };
   blow.addEventListener("click", blowOut);
   cake.addEventListener("click", blowOut);
@@ -206,7 +275,7 @@ export function buildExperience(root, cfg) {
     wish.setAttribute("aria-expanded", String(open));
     if (open) {
       const r = wish.getBoundingClientRect();
-      confetti(r.left + r.width / 2, r.top + r.height / 2, { count: 36, shape: "petal", colors: ["#f9c5d4", "#ff8fb3", "#ffffff", "#e3b5ff"] });
+      confetti(r.left + r.width / 2, r.top + r.height / 2, { count: 30, shape: "heart" });
     }
   });
 
@@ -215,9 +284,15 @@ export function buildExperience(root, cfg) {
   initReveal(root);
   initParallax(root);
 
+  let stopPointerHearts = null;
   return {
     enter() {
       root.classList.add("entered");
+      if (!stopPointerHearts) stopPointerHearts = initPointerHearts(); // touch + mouse hearts
+    },
+    destroy() {
+      bouquet.destroy();
+      if (stopPointerHearts) stopPointerHearts();
     },
   };
 }

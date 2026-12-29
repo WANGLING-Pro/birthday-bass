@@ -44,7 +44,6 @@ export function createTree(canvas) {
   let branches = [], hearts = [], tips = [], sprites = [];
   let groundY = 0, cx = 0, crownCy = 0, s = 1;
   let started = false, visible = false, raf = 0, t0 = 0, lastNow = 0, elapsed = 0;
-  let falling = [];
 
   const inHeart = (px, py) => {
     const x = (px - cx) / s;
@@ -199,26 +198,6 @@ export function createTree(canvas) {
       ctx.rotate(hh.rot + sway);
       ctx.scale(sc, sc);
       ctx.drawImage(sprites[hh.color], -22, -22, 44, 44);
-      ctx.restore();
-    }
-
-    // once full, a few hearts drift down from the crown
-    if (t > 8500 && Math.random() < 0.06 && falling.length < 14) {
-      const src = hearts[Math.floor(rand(0, hearts.length))];
-      falling.push({ x: src.x, y: src.y, vy: rand(0.35, 0.8), vx: rand(-0.25, 0.25), color: src.color, size: src.size, rot: src.rot, life: 0 });
-    }
-    falling = falling.filter((f) => f.y < groundY && f.life < 5200);
-    for (const f of falling) {
-      f.life += dt;
-      f.y += f.vy * (dt / 16);
-      f.x += f.vx * (dt / 16) + Math.sin(f.life / 400) * 0.3;
-      ctx.save();
-      ctx.globalAlpha = clamp(1 - f.life / 5200 + 0.2);
-      ctx.translate(f.x, f.y);
-      ctx.rotate(f.rot + f.life / 700);
-      const sc = (f.size * 0.8) / 38;
-      ctx.scale(sc, sc);
-      ctx.drawImage(sprites[f.color], -22, -22, 44, 44);
       ctx.restore();
     }
 

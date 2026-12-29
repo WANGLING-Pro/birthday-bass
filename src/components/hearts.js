@@ -1,0 +1,171 @@
+// The ONE decorative particle theme of the main birthday website: pink/purple hearts.
+//   1) startHeartStream()  - hearts drift up from behind the heart on the bottom flower.
+//   2) initPointerHearts() - a small heart at every touch (mobile) / trailing the mouse (desktop).
+// Everything is built with the Web Animations API (transform + opacity only), capped in number,
+// and only runs while it can be seen.
+
+import { rand, reducedMotion } from "./dom.js";
+
+const PAIRS = [
+  ["#ff7ab8", "#b57cff"],
+  ["#ff9ccd", "#9d6bff"],
+  ["#f562a8", "#c08bff"],
+  ["#ffb0d6", "#d9a6ff"],
+  ["#ff6fae", "#8f6bff"],
+];
+
+/** One gradient heart element (shape comes from the CSS mask, see .hrt in main.css). */
+export function makeHeart(size) {
+  const [a, b] = PAIRS[(Math.random() * PAIRS.length) | 0];
+  const el = document.createElement("i");
+  el.className = "hrt";
+  el.style.setProperty("--s", size.toFixed(1) + "px");
+  el.style.background = `linear-gradient(135deg, ${a}, ${b})`;
+  return el;
+}
+
+/**
+ * Hearts rising from behind the heart attached to the bottom flower.
+ * stage  : element that contains a .heart-stream layer (same box as the flower artwork)
+ * source : { x, y } where the heart sits, as CSS lengths/percentages inside that box
+ */
+export function startHeartStream(stage, source) {
+  const layer = stage.querySelector(".heart-stream");
+  if (!layer) return { stop() {} };
+  const MAX = 14;
+  const slow = reducedMotion() ? 2.4 : 1;
+  let alive = 0;
+  let timer = 0;
+  let active = false;
+
+  const spawn = () => {
+    if (alive >= MAX || document.hidden) return;
+    const size = rand(9, 25);
+    const h = makeHeart(size);
+    h.style.left = `calc(${source.x} + ${rand(-5, 5).toFixed(1)}px)`;
+    h.style.top = `calc(${source.y} + ${rand(-2, 4).toFixed(1)}px)`;
+    layer.appendChild(h);
+    alive++;
+    const rise = Math.min(window.innerHeight * 0.5, 380) * rand(0.55, 1);
+    const sway = rand(-34, 34);
+    const rot = rand(-24, 24);
+    let done = false;
+    const anim = h.animate(
+      [
+        { transform: "translate(0,0) scale(.3) rotate(0deg)", opacity: 0 },
+        { transform: `translate(${sway * 0.15}px,${-rise * 0.12}px) scale(.8) rotate(${rot * 0.3}deg)`, opacity: 0.95, offset: 0.12 },
+        { transform: `translate(${-sway * 0.5}px,${-rise * 0.55}px) scale(1) rotate(${-rot * 0.4}deg)`, opacity: 0.85, offset: 0.55 },
+        { transform: `translate(${sway}px,${-rise}px) scale(.9) rotate(${rot}deg)`, opacity: 0 },
+      ],
+      { duration: rand(5200, 8200), easing: "cubic-bezier(.3,.1,.5,1)", fill: "forwards" }
+    );
+    const end = () => {
+      if (done) return;
+      done = true;
+      h.remove();
+      alive--;
+    };
+    anim.onfinish = end;
+    anim.oncancel = end;
+  };
+
+  const loop = () => {
+    timer = setTimeout(() => {
+      spawn();
+      if (active) loop();
+    }, rand(520, 980) * slow);
+  };
+
+  const setActive = (on) => {
+    if (on === active) return;
+    active = on;
+    clearTimeout(timer);
+    if (on) {
+      spawn();
+      setTimeout(spawn, 350);
+      loop();
+    }
+  };
+
+  const io = new IntersectionObserver((entries) => setActive(entries[entries.length - 1].isIntersecting), { threshold: 0.01 });
+  io.observe(stage);
+
+  return {
+    stop() {
+      io.disconnect();
+      setActive(false);
+    },
+  };
+}
+
+/**
+ * Touch  : one heart exactly where the finger lands (pointerdown, pointerType touch/pen).
+ * Mouse  : a light trail of small hearts while the cursor moves (pointermove, pointerType mouse).
+ * The layer ignores the pointer (pointer-events:none) and all listeners are passive, so
+ * scrolling, buttons and cards behave exactly as before. Pointer Events never fire twice for
+ * one touch, so there are no duplicate hearts.
+ */
+export function initPointerHearts() {
+  if (reducedMotion()) return () => {};
+  const layer = document.createElement("div");
+  layer.className = "pointer-hearts";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+
+  const MAX = 26;
+  let alive = 0;
+
+  const pop = (x, y, size, rise, dur) => {
+    if (alive >= MAX || document.hidden) return;
+    const h = makeHeart(size);
+    h.style.left = x.toFixed(1) + "px";
+    h.style.top = y.toFixed(1) + "px";
+    layer.appendChild(h);
+    alive++;
+    const dx = rand(-14, 14);
+    let done = false;
+    const anim = h.animate(
+      [
+        { transform: "translate(0,0) scale(.4)", opacity: 0 },
+        { transform: `translate(${dx * 0.3}px,${-rise * 0.25}px) scale(1.1)`, opacity: 1, offset: 0.18 },
+        { transform: `translate(${dx}px,${-rise}px) scale(.8)`, opacity: 0 },
+      ],
+      { duration: dur, easing: "ease-out", fill: "forwards" }
+    );
+    const end = () => {
+      if (done) return;
+      done = true;
+      h.remove();
+      alive--;
+    };
+    anim.onfinish = end;
+    anim.oncancel = end;
+  };
+
+  let lastX = -999;
+  let lastY = -999;
+  let lastT = 0;
+
+  const onDown = (e) => {
+    if (e.pointerType === "mouse") return; // mouse hearts come from movement
+    pop(e.clientX, e.clientY, rand(17, 27), rand(36, 64), rand(1000, 1400));
+  };
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const now = performance.now();
+    if (now - lastT < 55) return;
+    if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 24) return;
+    lastT = now;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    pop(e.clientX, e.clientY, rand(8, 15), rand(36, 76), rand(900, 1500));
+  };
+
+  addEventListener("pointerdown", onDown, { passive: true });
+  addEventListener("pointermove", onMove, { passive: true });
+  return () => {
+    removeEventListener("pointerdown", onDown);
+    removeEventListener("pointermove", onMove);
+    layer.remove();
+  };
+}
