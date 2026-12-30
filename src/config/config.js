@@ -42,12 +42,12 @@ const config = {
     back: "Go back",
   },
 
-  pov: "POV: It's Your Birthday Today,right..💖🥳",
+  pov: "POV: It's Your Birthday Today,Right..💖🥳",
   treeCaption: "Chalo dekhte hai apko ye dekh kar kuch special feel hota hai ki nhi👀",
 
   message: {
     // {name} is replaced with the name above
-    title: "Happy Birthday, {sami}! 💗",
+    title: "Happy Birthday, Sami! 💗",
     paragraphs: [
       "Aaj ka din sirf tumhare liye hai, kyunki tum normal se normal din ko bhi special aur khushiyon se bhara bana deti ho...🥹💗✨",
       "Thank you tumhari hasi, tumhari kindness aur tum jaisi ho bilkul waisi hi rehne ke liye. Tumhari wajah se duniya thodi aur khoobsurat aur khushiyon se bhari lagti hai. but..🥹💗✨",
@@ -77,12 +77,12 @@ const config = {
   },
 
   wishCard: {
-    title: "ek aakhiri chij or hai...",
-    hint: "card pe tap karo open karne ke liya or kya ...... ❓",
+    title: "Ek Aakhiri Chij or hai...",
+    hint: "Card pe tap karo open karne ke liya or kya ...... ❓",
     heading: "To my favourite human being",
     message: [
-      "dekho ab agar yaha tak aya hi ho to mtlb meri itni dino or raato ke mehnat ka kuch aram mila pata nahi yarrr tum ye msg padhao ge ya mera me dekh hi ignore kar do mujhe nhi pass ye ummid se bana raha hua ki ki ...... tume acha lage yarrr sach me aaj bhi smjha nahi aa raha kya likho or kaise likho bass likha Raha hua",
-      "ye msg padhao rahe ho matlb ki upar wale msg padha hai tum ne dekha yarr me ye to nhi bolo ga ki tum vapas aa jao ki me to chahta hi hua ki tum vapas ajao but mere chahne se bass meri chijen chali gai tum ne ye kar hai to kuch soch or samja ke hi kar hoga me tumari soch ki ijazat karta hua isha liya me bhi chal gaya kyu ki tum wahi karna chaha rahe the but mujhe pata tha ki kya ho raha or kyu ho rahe hai but sab kuch jana ke anjaan bana mujhe nhi pasand isha liya mene kuch din to thoda saha ki tum sayad samja jao lekin tum roja wahi bolte rahe har dusre baat mujhe dard dena wale bolte rahe isha liya mene choor diya.. , Ab agar tum ye baat nhi samjha aa rahi to koi bhi nhi kyu raat ke 12:55 pe 31 December ko ye baat likha raha hua abhi website ka sare kam complete kar ke bass ye msg likha raha sayad ab mujhe ruka jana chahiye warna itni baat mujhe nhi lagta ye website me bhi aa payega 😁",
+      "Dekho ab agar yaha tak aya hi ho to mtlb meri itni dino or raato ke mehnat ka kuch aram mila pata nahi yarrr tum ye msg padhao ge ya mera me dekh hi ignore kar do mujhe nhi pass ye ummid se bana raha hua ki ki ...... tume acha lage yarrr sach me aaj bhi smjha nahi aa raha kya likho or kaise likho bass likha Raha hua",
+      "Ye msg padhao rahe ho matlb ki upar wale msg padha hai tum ne dekha yarr me ye to nhi bolo ga ki tum vapas aa jao ki me to chahta hi hua ki tum vapas ajao but mere chahne se bass meri chijen chali gai tum ne ye kar hai to kuch soch or samja ke hi kar hoga me tumari soch ki ijazat karta hua isha liya me bhi chal gaya kyu ki tum wahi karna chaha rahe the but mujhe pata tha ki kya ho raha or kyu ho rahe hai but sab kuch jana ke anjaan bana mujhe nhi pasand isha liya mene kuch din to thoda saha ki tum sayad samja jao lekin tum roja wahi bolte rahe har dusre baat mujhe dard dena wale bolte rahe isha liya mene choor diya.. , Ab agar tum ye baat nhi samjha aa rahi to koi bhi nhi kyu raat ke 12:55 pe 31 December ko ye baat likha raha hua abhi website ka sare kam complete kar ke bass ye msg likha raha sayad ab mujhe ruka jana chahiye warna itni baat mujhe nhi lagta ye website me bhi aa payega 😁",
     ],
   },
 
