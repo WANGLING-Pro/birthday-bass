@@ -314,6 +314,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 .heart-stream { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
 .heart-attached { transform-box: fill-box; transform-origin: center; animation: heartbeat 2.4s ease-in-out infinite; }
 @keyframes heartbeat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 24% { transform: scale(1); } }
+.garden-stage.off-screen .sway, .garden-stage.off-screen .heart-attached { animation-play-state: paused; }
 .music.needs-tap #m-play { animation: tapPulse 1.4s ease-in-out infinite; }
 @keyframes tapPulse { 50% { box-shadow: 0 0 0 7px rgba(255, 140, 190, .28); background: rgba(255, 160, 195, .25); } }
 
@@ -350,3 +351,16 @@ img, svg, canvas { display: block; max-width: 100%; }
   .bouquet-ctrl { left: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .heart-attached, .fb-bfly, .bouquet-loading span, .music.needs-tap #m-play { animation: none !important; } }
+
+/* ===== Phone performance (touch screens only; desktop is untouched) ===== */
+@media (pointer: coarse) {
+  /* live blur/filters get re-rendered every frame while things move: swap for cheap look-alikes */
+  .music { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(30, 8, 20, .88); }
+  #tree-canvas { filter: none; background: radial-gradient(ellipse at 50% 55%, rgba(255, 105, 150, .14), transparent 66%); }
+  .cake-wrap { filter: none; background: radial-gradient(ellipse at 50% 80%, rgba(255, 105, 160, .22), transparent 68%); }
+  .bouquet-stage { -webkit-mask: none; mask: none; }
+  .serif-text .word { filter: blur(3px); }
+  .bouquet-ctrl button { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(40, 10, 30, .75); }
+  .sec { -webkit-tap-highlight-color: transparent; }
+  .hrt, .confetti { contain: layout style paint; }
+}
