@@ -7,7 +7,7 @@ const config = {
   // ------------------------------------------------------------------
   // 1) HER NAME   (used in the heading: "Happy Birthday, <name>!")
   // ------------------------------------------------------------------
-  name: "Beautiful",
+  name: "Sami",
 
   // ------------------------------------------------------------------
   // 2) MUSIC  -  paste your direct MP3 link between the quotes.
@@ -15,8 +15,8 @@ const config = {
   //    It starts automatically when she taps YES.
   //    Leave it as it is to run without music.
   // ------------------------------------------------------------------
-  musicUrl: "https://files.catbox.moe/bsj7wy.mp3",
-  musicTitle: "Birthday Song", // name shown on the little player
+  musicUrl: "https://archive.org/download/ik_kudi_song_hai/WhatsApp%20Audio%202026-12-30%20at%203.01.02%20AM.mpeg",
+  musicTitle: "song name bula gaya me", // name shown on the little player
 
   // ------------------------------------------------------------------
   // 3) PHOTOS  -  paste direct image links (they usually end in .jpg / .png).
