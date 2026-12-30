@@ -34,11 +34,11 @@ const config = {
 
   hey: {
     heading: "HEY!!",
-    sub: "I made something for you",
-    question: "Do you wanna see?",
+    sub: "Medam ji apki liye kuch bana hai",
+    question: "Ek baar dekha to lo?",
     yes: "YES",
     no: "NO",
-    rejectHeading: "HOW DARE YOU",
+    rejectHeading: "Sahi hai..😕 mene itna mehnat se banaya or ap ",
     back: "Go back",
   },
 
