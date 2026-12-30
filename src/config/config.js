@@ -15,7 +15,7 @@ const config = {
   //    It starts automatically when she taps YES.
   //    Leave it as it is to run without music.
   // ------------------------------------------------------------------
-  musicUrl: "https://archive.org/download/ik_kudi_song_hai/WhatsApp%20Audio%202026-12-30%20at%203.01.02%20AM.mpeg",
+  musicUrl: "https://files.catbox.moe/u1mbir.mp4",
   musicTitle: "song name bula gaya me", // name shown on the little player
 
   // ------------------------------------------------------------------
