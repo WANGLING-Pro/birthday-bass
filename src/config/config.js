@@ -42,7 +42,7 @@ const config = {
     back: "Go back",
   },
 
-  pov: "POV: It's Your Birthday Today,Right..💖🥳",
+  pov: "POV: It's Your Birthday Today,Right.💖🥳",
   treeCaption: "Chalo dekhte hai apko ye dekh kar kuch special feel hota hai ki nhi👀",
 
   message: {
