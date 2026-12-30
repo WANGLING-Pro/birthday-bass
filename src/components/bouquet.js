@@ -555,7 +555,7 @@ export function createBouquet(stage, { density = 1, low = false, reduced = false
   let scene = null;
   let canvas = null, gl = null, prog = null, loc = null, U = null, B = null, BFLY_ARR = null;
   let near = false, visible = false, raf = 0, buildRaf = 0, releaseTimer = 0, ro = null;
-  let W = 1, H = 1, DPR = 1, dprScale = 1;
+  let W = 1, H = 1, DPR = 1, dprScale = low ? 0.8 : 1;
   let glLost = false;
   const listeners = [];
   const on = (el, type, fn, opt) => {
@@ -698,6 +698,7 @@ export function createBouquet(stage, { density = 1, low = false, reduced = false
     if (!canvas || !gl) return;
     const cw = Math.max(1, stage.clientWidth), ch = Math.max(1, stage.clientHeight);
     DPR = Math.min(window.devicePixelRatio || 1, 2) * dprScale;
+    if (cw === W && ch === H && canvas.width === Math.max(1, Math.round(cw * DPR))) return; // nothing changed: don't reallocate
     W = cw;
     H = ch;
     canvas.width = Math.max(1, Math.round(cw * DPR));

@@ -132,7 +132,7 @@ export function createTree(canvas) {
   function layout() {
     const rect = canvas.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return false;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, window.matchMedia("(pointer: coarse)").matches ? 1.75 : 2);
     w = rect.width;
     h = rect.height;
     canvas.width = Math.ceil(w * dpr);
@@ -205,7 +205,11 @@ export function createTree(canvas) {
   }
 
   let resizeTimer;
+  let lastW = window.innerWidth;
   window.addEventListener("resize", () => {
+    // phones fire "resize" whenever the browser bar slides in/out while scrolling: ignore height-only changes
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (started) layout();

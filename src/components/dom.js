@@ -8,6 +8,7 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+export const coarsePointer = () => window.matchMedia("(pointer: coarse)").matches;
 export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Fill a container with slowly drifting petals / hearts / glowing dots. */
@@ -35,6 +36,7 @@ export function floaters(
 /** Burst of confetti / petals from a screen point. */
 export function confetti(x, y, { count = 40, shape = "confetti", colors } = {}) {
   const heart = shape === "heart";
+  if (coarsePointer()) count = Math.ceil(count * 0.6); // lighter on phones
   const cols = colors || (heart ? ["#ff7ab8", "#b57cff", "#ff9ccd", "#9d6bff", "#f562a8", "#d9a6ff"] : ["#ff5f8f", "#ffd23f", "#ff9a3c", "#b05cff", "#ffffff", "#f9c5d4", "#e63957"]);
   for (let i = 0; i < count; i++) {
     const el = document.createElement("i");

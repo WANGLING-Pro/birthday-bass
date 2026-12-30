@@ -4,7 +4,7 @@
 // Everything is built with the Web Animations API (transform + opacity only), capped in number,
 // and only runs while it can be seen.
 
-import { rand, reducedMotion } from "./dom.js";
+import { rand, reducedMotion, coarsePointer } from "./dom.js";
 
 const PAIRS = [
   ["#ff7ab8", "#b57cff"],
@@ -32,8 +32,8 @@ export function makeHeart(size) {
 export function startHeartStream(stage, source) {
   const layer = stage.querySelector(".heart-stream");
   if (!layer) return { stop() {} };
-  const MAX = 12;
-  const slow = reducedMotion() ? 2.4 : 1;
+  const MAX = coarsePointer() ? 8 : 12;
+  const slow = (reducedMotion() ? 2.4 : 1) * (coarsePointer() ? 1.25 : 1);
   let alive = 0;
   let timer = 0;
   let active = false;
@@ -79,6 +79,7 @@ export function startHeartStream(stage, source) {
   const setActive = (on) => {
     if (on === active) return;
     active = on;
+    stage.classList.toggle("off-screen", !on); // CSS flower sway/heartbeat pause while not visible
     clearTimeout(timer);
     if (on) {
       spawn();
@@ -112,8 +113,8 @@ function startAmbientHearts(host) {
   layer.style.cssText = "position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden";
   host.insertBefore(layer, host.firstChild); // first child = painted behind the sections
   const phone = window.innerWidth < 700;
-  const MAX = phone ? 9 : 16;
-  const slow = reducedMotion() ? 2.4 : 1;
+  const MAX = phone ? 6 : 16;
+  const slow = (reducedMotion() ? 2.4 : 1) * (phone ? 1.3 : 1);
   let alive = 0;
   let zone = (Math.random() * 3) | 0;
   let timer = 0;

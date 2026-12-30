@@ -131,7 +131,7 @@ export function startFlowerGarden(canvas, { duration = 6500, onDone } = {}) {
 
   function layout() {
     const rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2);
     w = rect.width;
     h = rect.height;
     canvas.width = Math.ceil(w * dpr);
