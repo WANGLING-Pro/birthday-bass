@@ -15,7 +15,7 @@ const config = {
   //    It starts automatically when she taps YES.
   //    Leave it as it is to run without music.
   // ------------------------------------------------------------------
-  musicUrl: "https://files.catbox.moe/u1mbir.mp4",
+  musicUrl: "https://image.zaw-myo.workers.dev/file/fcd43195-87bb-41ce-89b3-69a614de2f8b",
   musicTitle: "song name bula gaya me", // name shown on the little player
 
   // ------------------------------------------------------------------
